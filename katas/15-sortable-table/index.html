@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 15 · Tableau triable</title>
+    <style>
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+      th button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Kata 15 · Tableau triable</h1>
+    <p class="hint">Clique sur Prix deux fois, puis sur Nom. Ajoute une gourde pendant un tri : elle doit se ranger à sa place. Essaie aussi au clavier (Tab, Entrée).</p>
+    <div id="root"></div>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import { mountDemo } from '../_shared/mount-demo.js';
+      import { Demo } from './demo.tsx';
+      mountDemo(Demo);
+    </script>
+  </body>
+</html>

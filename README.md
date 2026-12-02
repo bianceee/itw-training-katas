@@ -1,6 +1,6 @@
 # Interview training katas
 
-14 timed live-coding katas to prepare for **senior frontend / fullstack interviews**, at any company: React hooks, async JavaScript, streaming chat, safe rendering, accessibility, and a NestJS-style backend.
+15 timed live-coding katas to prepare for **senior frontend / fullstack interviews**, at any company: React hooks, async JavaScript, streaming chat, safe rendering, accessibility, and a NestJS-style backend.
 
 Do them **without AI assistants**, like the real round.
 
@@ -46,8 +46,9 @@ Do them **without AI assistants**, like the real round.
 | 12 | `useSearch` : debounce, `AbortController`, courses | React | 4/5 | 25 min |
 | 13 | Sélecteur de document accessible au clavier (combobox) | React | 4/5 | 30 min |
 | 14 | Favoris optimistes avec retour arrière ciblé | React | 4/5 | 25 min |
+| 15 | Tableau de produits triable (`aria-sort`, tri sans muter) | React + TypeScript | 2/5 | 20 min |
 
-Ordre conseillé : 09 → 10 → 12 → 14 → 11 → 13. Les katas 12 et 14 partent d'un code « qui marche à moitié » : on corrige, comme en revue de code.
+Ordre conseillé : 15 → 09 → 10 → 12 → 14 → 11 → 13. Les katas 12 et 14 partent d'un code « qui marche à moitié » : on corrige, comme en revue de code.
 
 Suggested order: 01 → 06 → 02 → 03 → 04 → 05 → 07 → 08. Each one ends with "Interview talking points" in its solution: that's what you say while you code.
 

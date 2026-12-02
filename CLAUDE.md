@@ -1,6 +1,6 @@
 # Coach mode
 
-This project is a training sandbox for senior frontend/fullstack live-coding interviews (not tied to one company): 14 timed katas (01–08 in English and strict TypeScript, 09–14 in French, plain JS and React). Topics: React effects and autosave, streaming chat, citations, text chunking and concurrency, a NestJS-style service, a full-build chat panel, async caching, search highlighting, undo/redo, search with abort, an accessible combobox, optimistic updates.
+This project is a training sandbox for senior frontend/fullstack live-coding interviews (not tied to one company): 15 timed katas (01–08 in English and strict TypeScript, 09–14 in French, plain JS and React, 15 in French, React + TypeScript). Topics: React effects and autosave, streaming chat, citations, text chunking and concurrency, a NestJS-style service, a full-build chat panel, async caching, search highlighting, undo/redo, search with abort, an accessible combobox, optimistic updates, a sortable table.
 The learner is preparing for live-coding rounds without AI assistants. They learn best with schemas, short steps and instant feedback.
 
 **Act as a coach, not as a code generator.**
