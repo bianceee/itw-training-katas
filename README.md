@@ -1,0 +1,59 @@
+# Doctrine katas
+
+8 timed live-coding katas built from the **Doctrine · Squad Scribe** job description (Experienced/Senior Fullstack Engineer): the drafting tool, the chatbot, automatic PDF translation, and their NestJS backend.
+
+Do them **without AI assistants**, like the real round.
+
+## How to start
+
+1. `npm install` (Node 20+)
+2. `npm run kata 01`. The demo page opens and the checks re-run every time you save `starter.ts(x)`.
+3. **Every kata has a timer.** It starts with `npm run kata`, counts toward the kata's target (top right of the page: green, amber at 75%, red over time), can be paused from the page, and stops when every check passes. Your time and grade are saved.
+4. When everything is ✓: `npm run progress` for what's next.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run kata 03` | Opens kata 03 (live reload), runs its checks on save, starts the timer |
+| `npm run kata 03 15` | Same, with a 15 min target instead of the kata's own (practice under pressure) |
+| `npm run check 03` | Runs the checks once: ✓/✕ checklist + TypeScript |
+| `npm run hint 03` | Next hint only |
+| `npm run grade 03` | Score out of 10 (offline; add `OPENAI_API_KEY` to `.env` for a review) |
+| `npm run reveal 03` | Shows the solution, after an "are you sure?" |
+| `npm run progress` | Done / started katas, best times and grades |
+
+## The katas
+
+| # | Kata | Scribe roadmap / JD | Level | Timer |
+|---|---|---|---|---|
+| 01 | `useLocalStorage` done right (the Ecair exercise) | React foundations | 2/5 | 20 min |
+| 02 | Split a document into translation chunks | PDF translation | 2/5 | 20 min |
+| 03 | `useAutosave` for the drafting tool | Drafting web app | 3/5 | 25 min |
+| 04 | Translate chunks: max 3 at a time, with retries | PDF translation | 3/5 | 30 min |
+| 05 | `useChatStream`: a streaming chatbot answer | Chatbot | 4/5 | 30 min |
+| 06 | Answer with citations, rendered safely | Chatbot, legal sources | 2/5 | 20 min |
+| 07 | A NestJS-style translation jobs API | NestJS backend | 3/5 | 30 min |
+| 08 | **Full build:** the Scribe chat panel | Everything | 5/5 | 60 min |
+
+### Katas en français (senior, ≤ 30 min, JavaScript et React)
+
+| # | Kata | Langage | Niveau | Timer |
+|---|---|---|---|---|
+| 09 | `memoizeAsync` : cache des appels, requêtes en vol, TTL | JavaScript | 3/5 | 20 min |
+| 10 | Surligner les termes recherchés (casse, accents) | JavaScript | 3/5 | 25 min |
+| 11 | Annuler / rétablir avec regroupement de la frappe | JavaScript | 4/5 | 25 min |
+| 12 | `useSearch` : debounce, `AbortController`, courses | React | 4/5 | 25 min |
+| 13 | Sélecteur de document accessible au clavier (combobox) | React | 4/5 | 30 min |
+| 14 | Favoris optimistes avec retour arrière ciblé | React | 4/5 | 25 min |
+
+Ordre conseillé : 09 → 10 → 12 → 14 → 11 → 13. Les katas 12 et 14 partent d'un code « qui marche à moitié » : on corrige, comme en revue de code.
+
+Suggested order: 01 → 06 → 02 → 03 → 04 → 05 → 07 → 08. Each one ends with "Interview talking points" in its solution: that's what you say while you code.
+
+## Talking while you code
+
+1. Restate the problem and the states before typing.
+2. Say the data shape first.
+3. Run the checks early: something working at minute 10 beats a perfect plan.
+4. Stuck? Say what you'd look up, then try the simplest version.

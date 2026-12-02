@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 02 · Chunk a document</title>
+  </head>
+  <body>
+    <h1>Kata 02 · Chunk a document</h1>
+    <p class="hint">Change the text or the max size: the chunks update live.</p>
+    <label>Max chars <input id="max" type="number" value="120" min="10" /></label>
+    <p><textarea id="text" rows="10" style="width: 100%">Article 1 — Objet.
+
+Le présent contrat a pour objet la location d'un local commercial. Le bailleur met le local à disposition du preneur. Le preneur s'engage à payer le loyer chaque mois. Le bail est conclu pour une durée de neuf ans.
+
+Article 2 — Loyer.
+
+Le loyer annuel est fixé d'un commun accord.</textarea></p>
+    <ol id="chunks"></ol>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import './demo.ts';
+    </script>
+  </body>
+</html>

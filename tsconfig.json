@@ -1,0 +1,18 @@
+{
+  // Every kata is strict TypeScript. Your editor shows type errors live;
+  // `npm run check` adds a "TypeScript: no type errors" line.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true
+  },
+  "include": ["katas"]
+}

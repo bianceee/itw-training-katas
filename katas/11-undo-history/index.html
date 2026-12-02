@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 11 · Annuler / rétablir</title>
+  </head>
+  <body>
+    <h1>Kata 11 · Annuler / rétablir</h1>
+    <p class="hint">Tape d'un trait, fais une pause d'1 s, tape encore. « Annuler » revient d'un groupe de frappe à la fois.</p>
+    <p>
+      <button id="undo">↶ Annuler</button>
+      <button id="redo">↷ Rétablir</button>
+    </p>
+    <textarea id="editor" rows="8" style="width: 100%">Le présent bail</textarea>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import './demo.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 01 · useLocalStorage</title>
+  </head>
+  <body>
+    <h1>Kata 01 · useLocalStorage</h1>
+    <p class="hint">Open this page in two tabs. Add a todo in one: it should appear in the other. Untick "Sync" and try again.</p>
+    <div id="root"></div>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import { mountDemo } from '../_shared/mount-demo.js';
+      import { Demo } from './demo.tsx';
+      mountDemo(Demo);
+    </script>
+  </body>
+</html>

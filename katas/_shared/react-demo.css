@@ -1,0 +1,11 @@
+/* Shared look for the React katas' demo pages. */
+body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; color: #0f172a; }
+h2 { font-size: 18px; margin-top: 28px; }
+input { padding: 8px 10px; font-size: 16px; border: 2px solid #cbd5e1; border-radius: 8px; }
+input:focus { outline: none; border-color: #5468ff; }
+button { font: inherit; padding: 6px 12px; margin: 0 6px 6px 0; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; }
+button[aria-pressed='true'] { background: #dcfce7; text-decoration: line-through; }
+ul { padding-left: 20px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px; }
+.hint { color: #64748b; font-size: 14px; }
+.stats { font-variant-numeric: tabular-nums; color: #334155; }

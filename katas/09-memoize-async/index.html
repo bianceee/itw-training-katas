@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 09 · memoizeAsync</title>
+  </head>
+  <body>
+    <h1>Kata 09 · memoizeAsync</h1>
+    <p class="hint">Clique plusieurs fois vite sur le même article : une seule ligne « réseau ». « Panne » fait échouer le prochain appel. Le cache dure 5 s.</p>
+    <p>
+      <button data-id="L145-9">L145-9</button>
+      <button data-id="L145-10">L145-10</button>
+      <button id="outage">Panne : non</button>
+    </p>
+    <ol id="log"></ol>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import './demo.js';
+    </script>
+  </body>
+</html>

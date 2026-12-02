@@ -1,0 +1,6 @@
+node_modules/
+.kata-progress.json
+.cache/
+.env
+test-results/
+playwright-report/

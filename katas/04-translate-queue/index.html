@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kata 04 · Translate queue</title>
+  </head>
+  <body>
+    <h1>Kata 04 · Translate queue</h1>
+    <p class="hint">12 chunks, a fake LLM that fails 25% of the time. "in flight" must never go above 3.</p>
+    <button id="start">Translate</button> <progress id="bar" value="0" max="1"></progress>
+    <pre id="result"></pre>
+    <ol id="log"></ol>
+    <script type="module">
+      import '../_shared/react-demo.css';
+      import './demo.ts';
+    </script>
+  </body>
+</html>

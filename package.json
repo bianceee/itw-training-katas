@@ -1,0 +1,34 @@
+{
+  "name": "doctrine-katas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Timed live-coding katas for the Doctrine Squad Scribe interview: React hooks, streaming chat, PDF translation pipeline, NestJS-style services",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "kata": "node scripts/kata.js",
+    "check": "node scripts/check.js",
+    "hint": "node scripts/hint.js",
+    "grade": "node scripts/grade.js",
+    "reveal": "node scripts/reveal.js",
+    "progress": "node scripts/progress.js",
+    "verify": "node scripts/verify.js"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.4",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "openai": "^7.57.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
