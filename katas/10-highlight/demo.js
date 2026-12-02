@@ -1,6 +1,6 @@
 import { highlight } from './starter.js';
 
-const TEXT = `Le Bailleur a adressé un avis préalable au preneur. Le bail commercial prévoit un préavis de six mois (clause (c), art. L145-9 du Code de commerce). Faute de preavis régulier, le bail se poursuit.`;
+const TEXT = `Pour modifier votre moyen de paiement, ouvrez les Réglages du compte, puis l'onglet Préférences. Le paiement est mis à jour sous 24 h (option (b), version v2.1-beta). Si les reglages ne s'affichent pas, videz le cache du navigateur et reconnectez-vous à votre compte.`;
 
 const input = document.querySelector('#query');
 const output = document.querySelector('#output');

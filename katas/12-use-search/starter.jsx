@@ -1,4 +1,4 @@
-// Kata 12 · useSearch : recherche de jurisprudence sans réponses mélangées
+// Kata 12 · useSearch : recherche dans le catalogue sans réponses mélangées
 // Lancer : npm run kata 12   ·   Vérifier : npm run check 12   ·   Besoin d'aide : npm run hint 12
 // Le code d'un·e collègue. Il « marche » en démo. Corrige-le.
 

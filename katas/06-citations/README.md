@@ -4,12 +4,12 @@
 
 ## Goal
 
-A lawyer can't trust an answer without its sources. The LLM returns text with markers like `[1]`. Write the `<Answer text sources />` component:
+Nobody can trust an AI answer without its sources. The LLM returns text with markers like `[1]`. Write the `<Answer text sources />` component:
 
 ```tsx
 <Answer
-  text="Le préavis est de six mois [1], sauf clause contraire [2]."
-  sources={[{ title: 'Code de commerce, art. L145-9', url: 'https://www.legifrance.gouv.fr/...' }, ...]}
+  text="Abort the request [1], in the effect cleanup [2]."
+  sources={[{ title: 'MDN: AbortController', url: 'https://developer.mozilla.org/...' }, ...]}
 />
 ```
 
@@ -22,9 +22,9 @@ A lawyer can't trust an answer without its sources. The LLM returns text with ma
 ## Schema
 
 ```
-"six mois [1], sauf clause [2]. Voir [1]."
+"Abort it [1], in the cleanup [2]. See [1]."
    split(/(\[\d+\])/)
-→ ["six mois ", "[1]", ", sauf clause ", "[2]", ". Voir ", "[1]", "."]
+→ ["Abort it ", "[1]", ", in the cleanup ", "[2]", ". See ", "[1]", "."]
 →  text        <a>     text              <a>     text       <a>    text
 Sources: 1, 2   (first appearance, deduped)
 ```

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useChatStream } from './starter';
 
-const ANSWER = "Le délai de préavis du locataire d'un bail commercial est de six mois, notifié par lettre recommandée ou par acte de commissaire de justice.";
+const ANSWER = "To reset your password, open Settings, then Security, and click Reset password. You will get an email with a link that works for one hour.";
 
 // Fake LLM: a token every 60-200 ms. Ignores the abort, like many servers. A question with "x" fails mid-way.
 async function streamAnswer(question: string): Promise<ReadableStream<Uint8Array>> {
@@ -20,7 +20,7 @@ async function streamAnswer(question: string): Promise<ReadableStream<Uint8Array
 }
 
 export function Demo() {
-  const [question, setQuestion] = useState('Quel est le délai de préavis ?');
+  const [question, setQuestion] = useState('How do I reset my password?');
   const { messages, status, send, stop } = useChatStream(streamAnswer);
   return (
     <>

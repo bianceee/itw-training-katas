@@ -1,18 +1,18 @@
 # Kata 10 · Surligner les termes recherchés
 
-**Niveau 3/5** · ~25 min · JavaScript · Contexte : recherche dans une décision de justice
+**Niveau 3/5** · ~25 min · JavaScript · Contexte : recherche dans un article du centre d'aide
 
 ## Objectif
 
-L'utilisatrice cherche « prealable bail » dans une décision. Il faut surligner « préalable » et « Bail », **sans toucher au texte d'origine**. Écris `highlight(text, query)` : il découpe le texte en segments.
+Une personne cherche « reglages compte » dans un article d'aide. Il faut surligner « Réglages » et « compte », **sans toucher au texte d'origine**. Écris `highlight(text, query)` : il découpe le texte en segments.
 
 ```js
-highlight('Le Bail préalable', 'prealable bail');
+highlight('Les Réglages du compte', 'compte reglages');
 // [
-//   { text: 'Le ', match: false },
-//   { text: 'Bail', match: true },
-//   { text: ' ', match: false },
-//   { text: 'préalable', match: true },
+//   { text: 'Les ', match: false },
+//   { text: 'Réglages', match: true },
+//   { text: ' du ', match: false },
+//   { text: 'compte', match: true },
 // ]
 ```
 
@@ -21,10 +21,10 @@ Pas de HTML ici : le composant qui affiche les `<mark>` viendra après. Une fonc
 ## Schéma
 
 ```
-texte    L e   B a i l   p r é a l a b l e
-plié     l e   b a i l   p r e a l a b l e     ← même longueur, mêmes index
-masque   . . . ■ ■ ■ ■ . ■ ■ ■ ■ ■ ■ ■ ■ ■
-segments [Le ][Bail][ ][préalable]
+texte    L e s   R é g l a g e s   d u   c o m p t e
+plié     l e s   r e g l a g e s   d u   c o m p t e   ← même longueur, mêmes index
+masque   . . . . ■ ■ ■ ■ ■ ■ ■ ■ . . . . ■ ■ ■ ■ ■ ■
+segments [Les ][Réglages][ du ][compte]
 ```
 
 1. **Plier** texte et requête : minuscules, sans accents, **caractère par caractère** (les index restent alignés).
@@ -40,11 +40,11 @@ Tu poses un calque sur la page. Avec un feutre, tu colories chaque mot trouvé. 
 Dans `starter.js` :
 
 - [ ] Requête vide (ou que des espaces) → un seul segment non surligné (texte vide → `[]`)
-- [ ] Insensible à la casse : `bail` trouve `Bail`
-- [ ] Insensible aux accents, dans les deux sens : `prealable` trouve `préalable`, `préavis` trouve `preavis`
+- [ ] Insensible à la casse : `compte` trouve `Compte`
+- [ ] Insensible aux accents, dans les deux sens : `preferences` trouve `préférences`, `réglages` trouve `reglages`
 - [ ] Plusieurs termes séparés par des espaces, dans n'importe quel ordre
 - [ ] Les zones qui se chevauchent ou se touchent fusionnent en **un** segment
-- [ ] Caractères spéciaux (`(c)`, `L145-9.`) cherchés tels quels ; aucun segment vide ; les segments recollés redonnent le texte
+- [ ] Caractères spéciaux (`(b)`, `v2.1-beta.`) cherchés tels quels ; aucun segment vide ; les segments recollés redonnent le texte
 
 ## Indices
 
@@ -61,7 +61,7 @@ const fold = (char) => char.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(
 <details>
 <summary>Indice 2 : pourquoi caractère par caractère ?</summary>
 
-`'préalable'.normalize('NFD')` fait **10** caractères au lieu de 9. Les index ne correspondent plus au texte d'origine. Plie chaque caractère séparément, puis `join('')` : même longueur.
+`'réglages'.normalize('NFD')` fait **9** caractères au lieu de 8. Les index ne correspondent plus au texte d'origine. Plie chaque caractère séparément, puis `join('')` : même longueur.
 </details>
 
 <details>
@@ -86,8 +86,8 @@ Parcours le texte. Si `mask[i]` est le même que pour le segment en cours, ajout
 
 ## Erreurs fréquentes
 
-**`new RegExp(query)` sans échapper.** `(c)` devient un groupe, `.` attrape tout. `indexOf` évite le problème.
+**`new RegExp(query)` sans échapper.** `(b)` devient un groupe, `.` attrape tout. `indexOf` évite le problème.
 
 **Normaliser tout le texte d'un coup.** La longueur change, tous les index après le premier accent sont décalés.
 
-**Boucler terme par terme en découpant le texte.** Les chevauchements (« bail » dans « bailleur ») donnent des segments en double. Le masque règle ça.
+**Boucler terme par terme en découpant le texte.** Les chevauchements (« paie » dans « paiement ») donnent des segments en double. Le masque règle ça.

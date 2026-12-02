@@ -1,16 +1,16 @@
-# Kata 09 · Mettre en cache les appels à l'API des sources
+# Kata 09 · Mettre en cache les appels à l'API produits
 
-**Niveau 3/5** · ~20 min · JavaScript · Contexte : le chatbot cite des articles de loi, chaque article est demandé 10 fois
+**Niveau 3/5** · ~20 min · JavaScript · Contexte : une page catalogue, le même produit est demandé 10 fois
 
 ## Objectif
 
-Le chatbot affiche des citations. Pour chaque citation, il appelle `fetchArticle(id)`. Le même article est demandé plusieurs fois, parfois **en même temps**. Écris `memoizeAsync(fn, options)` : une version de `fn` qui ne refait pas un appel déjà fait.
+La page catalogue affiche des cartes produit (liste, « vus récemment », suggestions). Chaque carte appelle `fetchProduct(id)`. Le même produit est demandé plusieurs fois, parfois **en même temps**. Écris `memoizeAsync(fn, options)` : une version de `fn` qui ne refait pas un appel déjà fait.
 
 ```js
-const getArticle = memoizeAsync(fetchArticle, { ttl: 60_000 });
+const getProduct = memoizeAsync(fetchProduct, { ttl: 60_000 });
 
-await getArticle('L145-9'); // réseau
-await getArticle('L145-9'); // cache, fetchArticle n'est pas rappelée
+await getProduct('sku-42'); // réseau
+await getProduct('sku-42'); // cache, fetchProduct n'est pas rappelée
 ```
 
 | Option | Défaut | Rôle |
@@ -29,22 +29,22 @@ P échoue ──► supprimer cache[clé]  (le prochain appel réessaie)
 
 ```mermaid
 sequenceDiagram
-    participant A as citation 1
-    participant B as citation 2
+    participant A as carte 1
+    participant B as carte 2
     participant M as memoizeAsync
     participant S as serveur
-    A->>M: get("L145-9")
-    M->>S: fetchArticle("L145-9")
-    B->>M: get("L145-9") (pendant l'appel)
+    A->>M: get("sku-42")
+    M->>S: fetchProduct("sku-42")
+    B->>M: get("sku-42") (pendant l'appel)
     Note over M: même promesse, pas de 2e requête
-    S-->>M: article
-    M-->>A: article
-    M-->>B: article
+    S-->>M: produit
+    M-->>A: produit
+    M-->>B: produit
 ```
 
 ## Analogie
 
-Une greffière qui note chaque demande d'archive. Si quelqu'un demande un dossier déjà parti chercher, elle dit « il arrive, je vous le donne aussi ». Si le coursier revient bredouille, elle raye la demande : la prochaine personne relancera la recherche.
+Un bibliothécaire qui note chaque demande. Si quelqu'un demande un livre déjà parti chercher en réserve, il répond « il arrive, je vous préviens aussi ». Si la recherche échoue, il raye la demande : la prochaine personne relancera la recherche.
 
 ## À construire
 

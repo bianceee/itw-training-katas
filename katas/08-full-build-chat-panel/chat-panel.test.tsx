@@ -7,8 +7,8 @@ const encoder = new TextEncoder();
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 const SOURCES: Source[] = [
   {
-    title: "Code de commerce, art. L145-9",
-    url: "https://www.legifrance.gouv.fr/a",
+    title: "Help center: Reset your password",
+    url: "https://help.example.com/reset-password",
   },
 ];
 
@@ -79,9 +79,9 @@ describe("ChatPanel", () => {
 
   test("send: ask with a signal, textbox cleared, question in the log", async () => {
     const chat = setup();
-    await chat.submit("Quel est le délai de préavis ?");
+    await chat.submit("How do I reset my password?");
     must(
-      chat.ask.mock.calls[0]?.[0] === "Quel est le délai de préavis ?",
+      chat.ask.mock.calls[0]?.[0] === "How do I reset my password?",
       "Submitting the form did not call ask() with the question. Use <form onSubmit> and preventDefault.",
     );
     must(
@@ -93,18 +93,18 @@ describe("ChatPanel", () => {
       `After sending, the textbox still holds ${JSON.stringify(chat.box()?.value)}. Clear it.`,
     );
     must(
-      chat.log()?.textContent?.includes("Quel est le délai de préavis ?"),
+      chat.log()?.textContent?.includes("How do I reset my password?"),
       'The question is not shown inside role="log".',
     );
   });
 
   test("the answer streams in live, with citation links", async () => {
     const chat = setup();
-    await chat.submit("Préavis ?");
+    await chat.submit("Password?");
     must(chat.streams.length === 1, "ask() was not called.");
-    await chat.streams[0].push("Six mois ");
+    await chat.streams[0].push("In Settings ");
     must(
-      chat.log()?.textContent?.includes("Six mois"),
+      chat.log()?.textContent?.includes("In Settings"),
       "The first chunk of the answer is not visible yet. Append as you read.",
     );
     await chat.streams[0].push("[1].");
@@ -117,9 +117,9 @@ describe("ChatPanel", () => {
 
   test("Send disabled and Stop while streaming; Stop keeps the partial answer", async () => {
     const chat = setup();
-    await chat.submit("Préavis ?");
+    await chat.submit("Password?");
     must(chat.streams.length === 1, "ask() was not called.");
-    await chat.streams[0].push("Six mois");
+    await chat.streams[0].push("In Settings");
     must(
       button("Send")?.disabled === true,
       'While streaming, "Send" is not disabled.',
@@ -138,7 +138,7 @@ describe("ChatPanel", () => {
     );
     await chat.streams[0].push(" et plus");
     must(
-      chat.log()?.textContent?.includes("Six mois") &&
+      chat.log()?.textContent?.includes("In Settings") &&
         !chat.log()?.textContent?.includes("et plus"),
       "After Stop, the partial answer should stay and later bytes be ignored.",
     );
@@ -150,7 +150,7 @@ describe("ChatPanel", () => {
 
   test("a failure shows an alert; Retry re-asks the same question", async () => {
     const chat = setup({ failFirst: true });
-    await chat.submit("Préavis ?");
+    await chat.submit("Password?");
     must(chat.ask.mock.calls.length === 1, "ask() was not called.");
     must(
       screen.queryByRole("alert") !== null,
@@ -163,16 +163,16 @@ describe("ChatPanel", () => {
     });
     must(
       chat.ask.mock.calls.length === 2 &&
-        chat.ask.mock.calls[1][0] === "Préavis ?",
+        chat.ask.mock.calls[1][0] === "Password?",
       `Retry called ask() with ${JSON.stringify(chat.ask.mock.calls[1]?.[0])}. Expected the same question.`,
     );
-    await chat.streams[0].push("Six mois.");
+    await chat.streams[0].push("In Settings.");
     await chat.streams[0].close();
     must(
       screen.queryByRole("alert") === null,
       "After a successful retry the alert is still shown.",
     );
-    const questions = chat.log()?.textContent?.split("Préavis ?").length ?? 0;
+    const questions = chat.log()?.textContent?.split("Password?").length ?? 0;
     must(
       questions === 2,
       "After Retry the question appears more than once in the log. Replace the failed turn.",
@@ -181,7 +181,7 @@ describe("ChatPanel", () => {
 
   test("unmount aborts the request", async () => {
     const chat = setup();
-    await chat.submit("Préavis ?");
+    await chat.submit("Password?");
     must(chat.streams.length === 1, "ask() was not called.");
     chat.view.unmount();
     must(

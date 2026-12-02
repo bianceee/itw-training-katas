@@ -1,6 +1,6 @@
 # Kata 11 · Annuler / rétablir dans l'éditeur
 
-**Niveau 4/5** · ~25 min · JavaScript · Contexte : l'outil de rédaction de contrats
+**Niveau 4/5** · ~25 min · JavaScript · Contexte : un éditeur de notes
 
 ## Objectif
 
@@ -9,11 +9,11 @@ Dans l'éditeur, Ctrl+Z doit annuler **un mot**, pas une lettre. Écris `createH
 ```js
 const history = createHistory('', { groupMs: 1000, limit: 100 });
 
-history.push('L');      // t = 0 ms
-history.push('Le');     // t = 200 ms → regroupé avec 'L' (une seule étape)
+history.push('B');      // t = 0 ms
+history.push('Bo');     // t = 200 ms → regroupé avec 'B' (une seule étape)
 history.undo();         // → ''
-history.redo();         // → 'Le'
-history.current;        // 'Le'
+history.redo();         // → 'Bo'
+history.current;        // 'Bo'
 history.canUndo;        // true
 history.canRedo;        // false
 ```
@@ -28,16 +28,16 @@ history.canRedo;        // false
 ## Schéma
 
 ```
-states : [ ''  , 'Le' , 'Le bail' ]
+states : [ ''  , 'Bo' , 'Bonjour' ]
                           ▲ index
 
 undo  → index - 1         redo → index + 1
 push après un undo → on coupe tout ce qui est après index, puis on ajoute
 
 Regroupement (groupMs = 1000) :
-t=0     push('L')     → nouvelle étape
-t=200   push('Le')    → remplace 'L'   (< 1000 ms depuis le dernier push)
-t=2000  push('Le b')  → nouvelle étape (> 1000 ms)
+t=0     push('B')     → nouvelle étape
+t=200   push('Bo')    → remplace 'B'   (< 1000 ms depuis le dernier push)
+t=2000  push('Bon')  → nouvelle étape (> 1000 ms)
 undo() puis push()    → TOUJOURS une nouvelle étape
 ```
 

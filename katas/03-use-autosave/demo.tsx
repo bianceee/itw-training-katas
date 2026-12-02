@@ -11,7 +11,7 @@ function saveDraft(text: string): Promise<void> {
 }
 
 function Editor() {
-  const [text, setText] = useState('Le présent bail est conclu entre');
+  const [text, setText] = useState('Meeting notes, Monday:');
   const status = useAutosave(text, saveDraft, 800);
   return (
     <>

@@ -4,7 +4,7 @@
 
 ## Goal
 
-A lawyer types a contract. Nobody clicks "Save". Write `useAutosave(value, save, delay)`: it saves the text once the user **stops typing** for `delay` ms, and shows the status.
+Someone writes a long document. Nobody clicks "Save". Write `useAutosave(value, save, delay)`: it saves the text once the user **stops typing** for `delay` ms, and shows the status.
 
 ```tsx
 const status = useAutosave(text, (value) => api.saveDraft(id, value), 800);
@@ -28,11 +28,11 @@ sequenceDiagram
     participant U as user
     participant H as useAutosave
     participant S as server
-    U->>H: "L", "Le", "Le b" (fast)
+    U->>H: "H", "Hi", "Hi t" (fast)
     Note over H: each change restarts the 800 ms timer → pending
-    H->>S: save("Le b") → saving
-    U->>H: "Le ba"
-    H->>S: save("Le ba") (save #2)
+    H->>S: save("Hi t") → saving
+    U->>H: "Hi te"
+    H->>S: save("Hi te") (save #2)
     S-->>H: save #2 OK → saved
     S-->>H: save #1 fails (late) → ignored
 ```

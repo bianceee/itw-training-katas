@@ -4,7 +4,7 @@
 
 ## Goal
 
-Kata 02 cut a contract into chunks. Now translate them. The LLM API allows **3 calls at a time** and fails now and then (429, timeouts). Write:
+Kata 02 cut a long document into chunks. Now translate them. The LLM API allows **3 calls at a time** and fails now and then (429, timeouts). Write:
 
 ```ts
 const french = await translateAll(chunks, translate, {

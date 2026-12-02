@@ -5,14 +5,14 @@ import { Answer, type Source } from "./starter.js";
 
 const SOURCES: Source[] = [
   {
-    title: "Code de commerce, art. L145-9",
-    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040975",
+    title: "MDN: AbortController",
+    url: "https://developer.mozilla.org/docs/Web/API/AbortController",
   },
   {
-    title: "Cass. civ. 3e, 2019",
-    url: "https://www.courdecassation.fr/decision/1",
+    title: "React docs: useEffect",
+    url: "https://react.dev/reference/react/useEffect",
   },
-  { title: "Piège", url: "javascript:alert(1)" },
+  { title: "Trap", url: "javascript:alert(1)" },
 ];
 
 const links = (container: HTMLElement) => [
@@ -23,17 +23,17 @@ const show = (value: unknown) => JSON.stringify(value);
 describe("Answer", () => {
   test("plain text is rendered as it is", () => {
     const { container } = render(
-      <Answer text="Le préavis est de six mois." sources={SOURCES} />,
+      <Answer text="Cancel the request in the cleanup." sources={SOURCES} />,
     );
     must(
-      container.textContent?.includes("Le préavis est de six mois."),
+      container.textContent?.includes("Cancel the request in the cleanup."),
       `The text is missing. Got ${show(container.textContent)}.`,
     );
   });
 
   test("[n] becomes a link to source n", () => {
     const { container } = render(
-      <Answer text="Six mois [1], sauf clause [2]." sources={SOURCES} />,
+      <Answer text="Abort it [1], in the cleanup [2]." sources={SOURCES} />,
     );
     const found = links(container);
     must(
@@ -55,10 +55,10 @@ describe("Answer", () => {
   });
 
   test("a citation with no source stays text", () => {
-    const { container } = render(<Answer text="Voir [9]." sources={SOURCES} />);
+    const { container } = render(<Answer text="See [9]." sources={SOURCES} />);
     must(links(container).length === 0, "[9] has no source but became a link.");
     must(
-      container.textContent?.includes("Voir [9]."),
+      container.textContent?.includes("See [9]."),
       `"Voir [9]." is missing from ${show(container.textContent)}.`,
     );
   });
@@ -82,7 +82,7 @@ describe("Answer", () => {
 
   test("a javascript: URL never becomes a link", () => {
     const { container } = render(
-      <Answer text="Cliquez [3]." sources={SOURCES} />,
+      <Answer text="Click [3]." sources={SOURCES} />,
     );
     const bad = [...container.querySelectorAll("a")].filter((link) =>
       link.getAttribute("href")?.startsWith("javascript:"),
@@ -95,7 +95,7 @@ describe("Answer", () => {
 
   test("sources list: cited only, first-citation order, no duplicates", () => {
     const { container, unmount } = render(
-      <Answer text="Clause [2]. Préavis [1]. Encore [2]." sources={SOURCES} />,
+      <Answer text="Cleanup [2]. Abort [1]. Again [2]." sources={SOURCES} />,
     );
     const list = container.querySelector('ol[aria-label="Sources"]');
     must(list !== null, 'No <ol aria-label="Sources"> under the answer.');
@@ -107,7 +107,7 @@ describe("Answer", () => {
       `The sources list is ${show(titles)}. Expected [source 2, source 1]: first-citation order, no duplicates.`,
     );
     unmount();
-    const none = render(<Answer text="Pas de source." sources={SOURCES} />);
+    const none = render(<Answer text="No source." sources={SOURCES} />);
     must(
       none.container.querySelector("ol") === null,
       "Nothing was cited, but a sources list is shown.",

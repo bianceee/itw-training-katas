@@ -32,7 +32,7 @@ describe("Translation jobs API", () => {
   test("POST valid → 201, queued job, id added to the queue", () => {
     const { controller, queue } = setup();
     const response = safe(() =>
-      controller.post({ documentId: "bail-42", targetLang: "en" }),
+      controller.post({ documentId: "doc-42", targetLang: "en" }),
     );
     must(
       !(response instanceof Error),
@@ -57,7 +57,7 @@ describe("Translation jobs API", () => {
   test("invalid body → 400 { message }, nothing saved or queued", () => {
     const { controller, queue, repository } = setup();
     for (const body of [
-      { documentId: "bail-42", targetLang: "es" },
+      { documentId: "doc-42", targetLang: "es" },
       { documentId: "  ", targetLang: "fr" },
       null,
     ]) {
@@ -84,10 +84,10 @@ describe("Translation jobs API", () => {
   test("same document + language in progress → 200, same job, queued once", () => {
     const { controller, queue } = setup();
     const first = safe(() =>
-      controller.post({ documentId: "bail-42", targetLang: "en" }),
+      controller.post({ documentId: "doc-42", targetLang: "en" }),
     );
     const second = safe(() =>
-      controller.post({ documentId: "bail-42", targetLang: "en" }),
+      controller.post({ documentId: "doc-42", targetLang: "en" }),
     );
     must(
       !(first instanceof Error) && !(second instanceof Error),
@@ -110,7 +110,7 @@ describe("Translation jobs API", () => {
       `The same document was queued ${queue.add.mock.calls.length} times. Expected once.`,
     );
     const other = safe(() =>
-      controller.post({ documentId: "bail-42", targetLang: "de" }),
+      controller.post({ documentId: "doc-42", targetLang: "de" }),
     ) as { status: number };
     must(
       other.status === 201,
@@ -120,7 +120,7 @@ describe("Translation jobs API", () => {
 
   test("GET → 200 job, or 404 { message }", () => {
     const { controller } = setup();
-    safe(() => controller.post({ documentId: "bail-42", targetLang: "en" }));
+    safe(() => controller.post({ documentId: "doc-42", targetLang: "en" }));
     const found = safe(() => controller.get("job-1")) as {
       status: number;
       body: TranslationJob;
@@ -146,7 +146,7 @@ describe("Translation jobs API", () => {
 
   test("updateProgress → running, then done", () => {
     const { controller, service } = setup();
-    safe(() => controller.post({ documentId: "bail-42", targetLang: "en" }));
+    safe(() => controller.post({ documentId: "doc-42", targetLang: "en" }));
     const running = safe(() => service.updateProgress("job-1", 0.5));
     must(
       !(running instanceof Error),
@@ -168,7 +168,7 @@ describe("Translation jobs API", () => {
       `After updateProgress(1) the status is ${show(afterDone?.status)}. Expected "done".`,
     );
     const again = safe(() =>
-      controller.post({ documentId: "bail-42", targetLang: "en" }),
+      controller.post({ documentId: "doc-42", targetLang: "en" }),
     ) as { status: number };
     must(
       again.status === 201,
@@ -183,7 +183,7 @@ describe("Translation jobs API", () => {
       { add: vi.fn() },
       () => "job-x",
     );
-    safe(() => service.create({ documentId: "bail-42", targetLang: "fr" }));
+    safe(() => service.create({ documentId: "doc-42", targetLang: "fr" }));
     must(
       fake.save.mock.calls.length === 1,
       "With a fake repository injected, create() never called its save(). Use this.repository, never `new InMemoryJobsRepository()` inside the service.",

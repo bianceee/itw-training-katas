@@ -1,4 +1,4 @@
-// Kata 09 · Mettre en cache les appels à l'API des sources
+// Kata 09 · Mettre en cache les appels à l'API produits
 // Lancer : npm run kata 09   ·   Vérifier : npm run check 09   ·   Besoin d'aide : npm run hint 09
 
 /**

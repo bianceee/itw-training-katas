@@ -4,7 +4,7 @@
 
 ## Goal
 
-Build `<ChatPanel ask={ask} />`, the chat panel next to the lawyer's document. This is the size of a real live-coding round: talk out loud while you build, commit to small steps.
+Build `<ChatPanel ask={ask} />`, the chat panel next to a document. This is the size of a real live-coding round: talk out loud while you build, commit to small steps.
 
 ```ts
 type Ask = (question: string, options: { signal: AbortSignal }) =>
@@ -28,8 +28,8 @@ type Ask = (question: string, options: { signal: AbortSignal }) =>
 ```
 ┌──────────────────────────────────────────┐
 │ role="log"                               │
-│  You: Quel est le délai de préavis ?     │
-│  Assistant: Six mois [1], sauf clause [2]▍  │
+│  You: How do I reset my password?        │
+│  Assistant: In Settings [1], then Security [2]▍ │
 │ ──────────────────────────────────────── │
 │ role="alert": Something went wrong [Retry]│
 │ [Question ______________] [Send] [Stop]  │

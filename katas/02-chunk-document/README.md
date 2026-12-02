@@ -7,8 +7,8 @@
 An LLM can only translate so much text per call. Write `chunkDocument(text, maxChars)`: it returns chunks of at most `maxChars` characters, cut at **natural boundaries**, in order, losing nothing.
 
 ```ts
-chunkDocument('Article 1.\n\nArticle 2. Le contrat...', 500);
-// → ['Article 1.\n\nArticle 2. Le contrat...']
+chunkDocument('Step 1.\n\nStep 2. Install the app...', 500);
+// → ['Step 1.\n\nStep 2. Install the app...']
 ```
 
 Rules, from best cut to worst:

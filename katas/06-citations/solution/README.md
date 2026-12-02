@@ -22,5 +22,5 @@
 ## Interview talking points
 
 - **Grounding**: the backend sends the sources it retrieved (RAG) with stable ids; the prompt asks the model to cite them; the client only links ids that really exist. A citation to a source that wasn't retrieved is a hallucination signal worth logging.
-- Evals: measure citation precision (does the cited passage support the sentence?) on a test set of legal questions.
+- Evals: measure citation precision (does the cited passage support the sentence?) on a test set of real user questions.
 - For streaming (kata 05), a marker can arrive in pieces (`[`, `1]`). Re-parse the full text on every chunk: it's cheap.

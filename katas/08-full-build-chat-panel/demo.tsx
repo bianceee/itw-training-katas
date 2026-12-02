@@ -1,10 +1,10 @@
 import { ChatPanel, type Ask } from './starter';
 
 const SOURCES = [
-  { title: 'Code de commerce, art. L145-9', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040975' },
-  { title: 'Code de commerce, art. L145-4', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028742404' },
+  { title: 'Help center: Reset your password', url: 'https://help.example.com/reset-password' },
+  { title: 'Help center: Security settings', url: 'https://help.example.com/security' },
 ];
-const ANSWER = 'Le congé doit être donné au moins six mois à l\'avance [1]. Le preneur peut aussi donner congé à la fin de chaque période triennale [2].';
+const ANSWER = 'Open Settings and click Reset password [1]. You can also turn on two-factor login in Security [2].';
 
 // Fake backend: 400 ms to retrieve sources, then a token every 50-180 ms. Questions with "x" fail.
 const ask: Ask = async (question) => {

@@ -1,14 +1,14 @@
-# Kata 12 · useSearch : recherche de jurisprudence sans réponses mélangées
+# Kata 12 · useSearch : recherche dans le catalogue sans réponses mélangées
 
-**Niveau 4/5** · ~25 min · React · Contexte : barre de recherche du chatbot
+**Niveau 4/5** · ~25 min · React · Contexte : barre de recherche d'une boutique en ligne
 
 ## Objectif
 
-Un·e collègue a écrit ce hook. En prod : une requête par lettre tapée, et parfois les résultats de « bail » s'affichent alors qu'on a tapé « bail commercial ». **Corrige `useSearch(query, search, delay)`.**
+Un·e collègue a écrit ce hook. En prod : une requête par lettre tapée, et parfois les résultats de « velo » s'affichent alors qu'on a tapé « velo electrique ». **Corrige `useSearch(query, search, delay)`.**
 
 ```jsx
-const { status, results, error } = useSearch(query, searchDecisions, 300);
-// search(query, signal) → Promise<Decision[]>
+const { status, results, error } = useSearch(query, searchProducts, 300);
+// search(query, signal) → Promise<Product[]>
 ```
 
 | `status` | Quand |
@@ -21,13 +21,13 @@ const { status, results, error } = useSearch(query, searchDecisions, 300);
 ## Schéma
 
 ```
-frappe   b   ba   bail                  bail commercial
+frappe   v   ve   velo                  velo electrique
          │   │    │                     │
-debounce └───┴────┴── 300 ms ──► search("bail", signal1)
+debounce └───┴────┴── 300 ms ──► search("velo", signal1)
                                         │ cleanup : abort(signal1)
-                                        └── 300 ms ──► search("bail commercial", signal2)
-réponse "bail" (en retard)  ──► ignorée (signal1.aborted)
-réponse "bail commercial"   ──► affichée
+                                        └── 300 ms ──► search("velo electrique", signal2)
+réponse "velo" (en retard)  ──► ignorée (signal1.aborted)
+réponse "velo electrique"   ──► affichée
 ```
 
 ```mermaid
@@ -35,13 +35,13 @@ sequenceDiagram
     participant U as utilisatrice
     participant H as useSearch
     participant S as serveur
-    U->>H: "bail"
-    H->>S: search("bail", signal1)
-    U->>H: "bail commercial"
+    U->>H: "velo"
+    H->>S: search("velo", signal1)
+    U->>H: "velo electrique"
     H--xS: abort(signal1)
-    H->>S: search("bail commercial", signal2)
-    S-->>H: réponse "bail commercial" → affichée
-    S-->>H: réponse "bail" (tard) → ignorée
+    H->>S: search("velo electrique", signal2)
+    S-->>H: réponse "velo electrique" → affichée
+    S-->>H: réponse "velo" (tard) → ignorée
 ```
 
 ## Analogie

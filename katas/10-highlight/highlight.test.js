@@ -8,50 +8,50 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 describe('highlight', () => {
   test('requête vide → un seul segment non surligné', () => {
-    const segments = highlight('Le bail est signé.', '   ');
-    must(same(segments, [{ text: 'Le bail est signé.', match: false }]), `Requête "   " : reçu ${show(segments)}. Attendu un seul segment, match: false.`);
-    must(same(highlight('', 'bail'), []), `Texte vide : reçu ${show(highlight('', 'bail'))}. Attendu [].`);
+    const segments = highlight('Le compte est créé.', '   ');
+    must(same(segments, [{ text: 'Le compte est créé.', match: false }]), `Requête "   " : reçu ${show(segments)}. Attendu un seul segment, match: false.`);
+    must(same(highlight('', 'compte'), []), `Texte vide : reçu ${show(highlight('', 'compte'))}. Attendu [].`);
   });
 
   test('insensible à la casse', () => {
-    const segments = highlight('Le Bail est signé', 'bail');
+    const segments = highlight('Le Compte est créé', 'compte');
     const expected = [
       { text: 'Le ', match: false },
-      { text: 'Bail', match: true },
-      { text: ' est signé', match: false },
+      { text: 'Compte', match: true },
+      { text: ' est créé', match: false },
     ];
-    must(same(segments, expected), `highlight("Le Bail est signé", "bail") → ${show(segments)}. Attendu ${show(expected)}.`);
+    must(same(segments, expected), `highlight("Le Compte est créé", "compte") → ${show(segments)}. Attendu ${show(expected)}.`);
   });
 
   test('insensible aux accents, dans les deux sens', () => {
-    const first = marked(highlight('Un avis préalable est requis', 'prealable'));
-    must(same(first, ['préalable']), `"prealable" doit trouver "préalable" (texte d'origine gardé). Surligné : ${show(first)}.`);
-    const second = marked(highlight('Délai de preavis de six mois', 'préavis'));
-    must(same(second, ['preavis']), `"préavis" doit trouver "preavis". Surligné : ${show(second)}.`);
-    const third = marked(highlight('Un préavis préalable', 'prealable'));
-    must(same(third, ['préalable']), `Avec un accent AVANT le mot, les index se décalent si tu normalises tout le texte d'un coup. Surligné : ${show(third)}.`);
+    const first = marked(highlight('Ouvre les préférences du compte', 'preferences'));
+    must(same(first, ['préférences']), `"preferences" doit trouver "préférences" (texte d'origine gardé). Surligné : ${show(first)}.`);
+    const second = marked(highlight('Modifier les reglages avances', 'réglages'));
+    must(same(second, ['reglages']), `"réglages" doit trouver "reglages". Surligné : ${show(second)}.`);
+    const third = marked(highlight('Un écran de préférences', 'preferences'));
+    must(same(third, ['préférences']), `Avec un accent AVANT le mot, les index se décalent si tu normalises tout le texte d'un coup. Surligné : ${show(third)}.`);
   });
 
   test('plusieurs termes, dans n’importe quel ordre', () => {
-    const segments = marked(highlight('Le bail commercial est conclu', 'commercial   bail'));
-    must(same(segments, ['bail', 'commercial']), `"commercial   bail" doit surligner les deux mots. Surligné : ${show(segments)}.`);
+    const segments = marked(highlight('Le compte premium est actif', 'premium   compte'));
+    must(same(segments, ['compte', 'premium']), `"premium   compte" doit surligner les deux mots. Surligné : ${show(segments)}.`);
   });
 
   test('chevauchements et zones collées → un seul segment', () => {
-    const overlap = highlight('Le bailleur', 'bail bailleur');
+    const overlap = highlight('Le paiement', 'paie paiement');
     const expected = [
       { text: 'Le ', match: false },
-      { text: 'bailleur', match: true },
+      { text: 'paiement', match: true },
     ];
-    must(same(overlap, expected), `"bail" est dans "bailleur" : reçu ${show(overlap)}. Attendu ${show(expected)}.`);
+    must(same(overlap, expected), `"paie" est dans "paiement" : reçu ${show(overlap)}. Attendu ${show(expected)}.`);
     const touching = marked(highlight('abc', 'a b'));
     must(same(touching, ['ab']), `"a" et "b" se touchent dans "abc" : attendu un segment "ab", surligné : ${show(touching)}.`);
   });
 
   test('caractères spéciaux, pas de segment vide, texte intact', () => {
-    const text = 'Clause (c) : voir art. L145-9. Clause (c) bis.';
-    const segments = highlight(text, '(c) l145-9.');
-    must(same(marked(segments), ['(c)', 'L145-9.', '(c)']), `Les caractères spéciaux sont du texte, pas une regex. Surligné : ${show(marked(segments))}.`);
+    const text = 'Option (b) : voir v2.1-beta. Option (b) bis.';
+    const segments = highlight(text, '(b) V2.1-BETA.');
+    must(same(marked(segments), ['(b)', 'v2.1-beta.', '(b)']), `Les caractères spéciaux sont du texte, pas une regex. Surligné : ${show(marked(segments))}.`);
     must(segments.every((segment) => segment.text.length > 0), `Un segment est vide : ${show(segments)}.`);
     must(segments.map((segment) => segment.text).join('') === text, 'Recollés, les segments ne redonnent pas le texte d’origine.');
   });

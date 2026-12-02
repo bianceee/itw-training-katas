@@ -30,7 +30,7 @@ sequenceDiagram
     participant UI
     participant H as useChatStream
     participant API as LLM API
-    UI->>H: send("Délai de préavis ?")
+    UI->>H: send("How do I reset my password?")
     H->>API: streamAnswer(q, { signal })
     API-->>H: bytes "Le dél"
     API-->>H: bytes "ai est de 3 mois"

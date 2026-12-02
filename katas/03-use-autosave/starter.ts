@@ -1,4 +1,4 @@
-// Kata 03 · useAutosave for the drafting tool
+// Kata 03 · useAutosave for a document editor
 // Run: npm run kata 03   ·   Check: npm run check 03   ·   Stuck: npm run hint 03
 
 import { useEffect, useRef, useState } from "react";

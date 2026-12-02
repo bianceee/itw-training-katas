@@ -13,10 +13,10 @@ describe("chunkDocument", () => {
       show(chunkDocument("  \n\n ", 100)) === "[]",
       `Blank text gave ${show(chunkDocument("  \n\n ", 100))}. Expected [].`,
     );
-    const result = chunkDocument("  Article 1. Le contrat.  ", 100);
+    const result = chunkDocument("  Step 1. Install the app.  ", 100);
     must(
-      show(result) === show(["Article 1. Le contrat."]),
-      `Short text gave ${show(result)}. Expected ["Article 1. Le contrat."].`,
+      show(result) === show(["Step 1. Install the app."]),
+      `Short text gave ${show(result)}. Expected ["Step 1. Install the app."].`,
     );
   });
 
@@ -40,10 +40,10 @@ describe("chunkDocument", () => {
 
   test("a long paragraph is cut at sentence ends", () => {
     const sentences = [
-      "Le bailleur loue le local.",
-      "Le preneur paie le loyer.",
-      "Le bail dure neuf ans.",
-      "Il est renouvelable.",
+      "The user opens the editor.",
+      "She writes a short draft.",
+      "The app saves it fast.",
+      "It syncs every hour.",
     ];
     const result = chunkDocument(sentences.join(" "), 55);
     must(

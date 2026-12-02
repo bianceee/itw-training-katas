@@ -11,18 +11,18 @@ function write(text) {
 }
 
 // Faux serveur : 800 ms, échoue pendant une « panne ».
-function fetchArticle(id) {
-  write(`réseau → fetchArticle("${id}")`);
+function fetchProduct(id) {
+  write(`réseau → fetchProduct("${id}")`);
   return new Promise((resolve, reject) => {
-    setTimeout(() => (outage ? reject(new Error('503')) : resolve(`Texte de l'article ${id}`)), 800);
+    setTimeout(() => (outage ? reject(new Error('503')) : resolve(`Fiche du produit ${id}`)), 800);
   });
 }
 
-const getArticle = memoizeAsync(fetchArticle, { ttl: 5000 });
+const getProduct = memoizeAsync(fetchProduct, { ttl: 5000 });
 
 document.querySelectorAll('[data-id]').forEach((button) => {
   button.addEventListener('click', () => {
-    getArticle(button.dataset.id).then(
+    getProduct(button.dataset.id).then(
       (text) => write(`reçu : ${text}`),
       (error) => write(`échec : ${error.message}`),
     );

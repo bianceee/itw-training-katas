@@ -54,12 +54,12 @@ const lastText = (messages: { text: string }[]) =>
 describe("useChatStream", () => {
   test("send adds both messages, streams, passes a signal", async () => {
     const chat = setup();
-    await chat.send("Délai de préavis ?");
+    await chat.send("How do I reset my password?");
     const { messages, status } = chat.result.current;
     must(
       show(messages) ===
         show([
-          { role: "user", text: "Délai de préavis ?" },
+          { role: "user", text: "How do I reset my password?" },
           { role: "assistant", text: "" },
         ]),
       `After send, messages are ${show(messages)}. Expected the user message, then an empty assistant message.`,
@@ -69,7 +69,7 @@ describe("useChatStream", () => {
       `After send the status is ${show(status)}. Expected "streaming".`,
     );
     must(
-      chat.streamAnswer.mock.calls[0]?.[0] === "Délai de préavis ?",
+      chat.streamAnswer.mock.calls[0]?.[0] === "How do I reset my password?",
       "streamAnswer was not called with the question.",
     );
     must(
@@ -80,7 +80,7 @@ describe("useChatStream", () => {
 
   test("text appears live, idle at the end", async () => {
     const chat = setup();
-    await chat.send("Préavis ?");
+    await chat.send("Password?");
     must(
       chat.streamAnswer.mock.calls.length === 1,
       "streamAnswer was not called.",
@@ -104,7 +104,7 @@ describe("useChatStream", () => {
 
   test("a character split across two chunks is decoded right", async () => {
     const chat = setup();
-    await chat.send("Préavis ?");
+    await chat.send("Password?");
     must(
       chat.streamAnswer.mock.calls.length === 1,
       "streamAnswer was not called.",
@@ -120,7 +120,7 @@ describe("useChatStream", () => {
 
   test("stop aborts, keeps the partial text, ignores later bytes", async () => {
     const chat = setup();
-    await chat.send("Préavis ?");
+    await chat.send("Password?");
     must(
       chat.streamAnswer.mock.calls.length === 1,
       "streamAnswer was not called.",
@@ -147,7 +147,7 @@ describe("useChatStream", () => {
 
   test("a stream error shows error, keeps the partial text", async () => {
     const chat = setup();
-    await chat.send("Préavis ?");
+    await chat.send("Password?");
     must(
       chat.streamAnswer.mock.calls.length === 1,
       "streamAnswer was not called.",
@@ -173,7 +173,7 @@ describe("useChatStream", () => {
       "A blank question was sent. Trim it and return early.",
     );
     const chat = setup();
-    await chat.send("Préavis ?");
+    await chat.send("Password?");
     must(chat.signal() instanceof AbortSignal, "streamAnswer got no signal.");
     chat.unmount();
     must(

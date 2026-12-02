@@ -1,6 +1,6 @@
 # Kata 14 · Favoris optimistes, avec retour arrière ciblé
 
-**Niveau 4/5** · ~25 min · React · Contexte : épingler des décisions dans un dossier
+**Niveau 4/5** · ~25 min · React · Contexte : ajouter des produits aux favoris
 
 ## Objectif
 

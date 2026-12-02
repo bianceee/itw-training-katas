@@ -52,18 +52,18 @@ describe('createHistory', () => {
 
   test('frappe rapide regroupée en une étape', () => {
     const history = createHistory('');
-    history.push('L');
+    history.push('B');
     pause(300);
-    history.push('Le');
+    history.push('Bo');
     pause(300);
-    history.push('Le b');
+    history.push('Bon');
     history.undo();
     must(history.current === '', `3 push à 300 ms d'écart (groupMs 1000) puis undo : current=${show(history.current)}. Attendu "" : c'était une seule étape.`);
     history.redo();
     pause(2000);
-    history.push('Le bail');
+    history.push('Bonjour');
     history.undo();
-    must(history.current === 'Le b', `Après une pause de 2 s, push("Le bail") est une nouvelle étape. undo → ${show(history.current)}, attendu "Le b".`);
+    must(history.current === 'Bon', `Après une pause de 2 s, push("Bonjour") est une nouvelle étape. undo → ${show(history.current)}, attendu "Bon".`);
   });
 
   test('après un undo, jamais de regroupement', () => {

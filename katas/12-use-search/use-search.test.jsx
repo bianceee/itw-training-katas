@@ -28,30 +28,30 @@ describe('useSearch', () => {
 
   test('frappe rapide → un seul appel, requête nettoyée', () => {
     const { rerender, search } = setup('');
-    for (const query of ['b', 'ba', 'bai', ' bail ']) {
+    for (const query of ['v', 've', 'vel', ' velo ']) {
       rerender({ query });
       wait(100);
     }
     must(search.mock.calls.length === 0, `L'utilisatrice tape encore, mais search a déjà été appelée ${search.mock.calls.length} fois. Attends ${300} ms de calme (debounce).`);
     wait(300);
     const queries = search.mock.calls.map((call) => call[0]);
-    must(queries.length === 1 && queries[0] === 'bail', `Après 300 ms de calme : appels ${show(queries)}. Attendu un seul appel avec "bail" (trim).`);
+    must(queries.length === 1 && queries[0] === 'velo', `Après 300 ms de calme : appels ${show(queries)}. Attendu un seul appel avec "velo" (trim).`);
   });
 
   test('loading, puis success avec les résultats', async () => {
     const { result, rerender, calls } = setup('');
-    rerender({ query: 'bail' });
+    rerender({ query: 'velo' });
     wait(300);
     must(calls.length === 1, `Après 300 ms, search doit avoir été appelée 1 fois, reçu ${calls.length} appels.`);
     must(result.current.status === 'loading', `Pendant l'appel : status ${show(result.current.status)}. Attendu "loading".`);
-    await settle(() => calls[0].resolve(['Cass. 3e civ., 2019']));
+    await settle(() => calls[0].resolve(['Vélo de ville']));
     must(result.current.status === 'success', `Après la réponse : status ${show(result.current.status)}. Attendu "success".`);
-    must(show(result.current.results) === show(['Cass. 3e civ., 2019']), `results = ${show(result.current.results)}. Attendu la réponse du serveur.`);
+    must(show(result.current.results) === show(['Vélo de ville']), `results = ${show(result.current.results)}. Attendu la réponse du serveur.`);
   });
 
   test('échec → error', async () => {
     const { result, rerender, calls } = setup('');
-    rerender({ query: 'bail' });
+    rerender({ query: 'velo' });
     wait(300);
     must(calls.length === 1, `Après 300 ms, search doit avoir été appelée 1 fois, reçu ${calls.length} appels.`);
     await settle(() => calls[0].reject(new Error('500')));
@@ -61,20 +61,20 @@ describe('useSearch', () => {
 
   test('nouvelle requête → l’ancienne est annulée et ignorée', async () => {
     const { result, rerender, calls } = setup('');
-    rerender({ query: 'bail' });
+    rerender({ query: 'velo' });
     wait(300);
-    rerender({ query: 'bail commercial' });
-    must(calls[0]?.signal?.aborted === true, 'La requête "bail" doit être annulée dès que la requête change : passe un AbortSignal à search et appelle abort() dans le cleanup.');
+    rerender({ query: 'velo electrique' });
+    must(calls[0]?.signal?.aborted === true, 'La requête "velo" doit être annulée dès que la requête change : passe un AbortSignal à search et appelle abort() dans le cleanup.');
     wait(300);
     must(calls.length === 2, `Attendu 2 appels, reçu ${calls.length}.`);
     await settle(() => calls[1].resolve(['B']));
     await settle(() => calls[0].resolve(['A (périmé)']));
-    must(show(result.current.results) === show(['B']), `La réponse de "bail" est arrivée en retard et a écrasé la bonne : results = ${show(result.current.results)}. Ignore une réponse si son signal est aborted.`);
+    must(show(result.current.results) === show(['B']), `La réponse de "velo" est arrivée en retard et a écrasé la bonne : results = ${show(result.current.results)}. Ignore une réponse si son signal est aborted.`);
   });
 
   test('démontage → appel en cours annulé', () => {
     const { rerender, unmount, calls } = setup('');
-    rerender({ query: 'bail' });
+    rerender({ query: 'velo' });
     wait(300);
     unmount();
     must(calls[0]?.signal?.aborted === true, 'La page de recherche est fermée pendant l’appel : son signal doit être aborted.');

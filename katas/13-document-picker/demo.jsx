@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { DocumentPicker } from './starter.jsx';
 
 const DOCUMENTS = [
-  { id: 'd1', title: 'Bail commercial — Dupont' },
-  { id: 'd2', title: 'Contrat de travail — Martin' },
-  { id: 'd3', title: 'Avenant au bail' },
-  { id: 'd4', title: 'Mise en demeure' },
-  { id: 'd5', title: 'Statuts de la SAS Lexia' },
-  { id: 'd6', title: 'Bail d’habitation — Leroy' },
+  { id: 'd1', title: 'Plan de lancement — Q3' },
+  { id: 'd2', title: 'Budget marketing 2026' },
+  { id: 'd3', title: 'Révision du plan' },
+  { id: 'd4', title: 'Notes de réunion — lundi' },
+  { id: 'd5', title: 'Maquettes de la page d’accueil' },
+  { id: 'd6', title: 'Plan de recrutement' },
 ];
 
 export function Demo() {
@@ -15,7 +15,7 @@ export function Demo() {
   return (
     <>
       <DocumentPicker documents={DOCUMENTS} onSelect={setChosen} />
-      <p className="stats">Document à traduire : <strong>{chosen ? `${chosen.title} (${chosen.id})` : 'aucun'}</strong></p>
+      <p className="stats">Fichier à partager : <strong>{chosen ? `${chosen.title} (${chosen.id})` : 'aucun'}</strong></p>
     </>
   );
 }

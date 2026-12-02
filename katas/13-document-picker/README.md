@@ -1,15 +1,15 @@
 # Kata 13 · Sélecteur de document accessible au clavier
 
-**Niveau 4/5** · ~30 min · React · Contexte : choisir le contrat à traduire, sans souris
+**Niveau 4/5** · ~30 min · React · Contexte : choisir un fichier à partager, sans souris
 
 ## Objectif
 
-Une avocate travaille au clavier. Construis `<DocumentPicker documents onSelect />` : un champ qui filtre une liste, navigable avec les flèches, conforme au motif **combobox** (ARIA).
+Beaucoup de gens travaillent au clavier ou avec un lecteur d'écran. Construis `<DocumentPicker documents onSelect />` : un champ qui filtre une liste, navigable avec les flèches, conforme au motif **combobox** (ARIA).
 
 ```jsx
 <DocumentPicker
-  documents={[{ id: 'd1', title: 'Bail commercial — Dupont' }, …]}
-  onSelect={(doc) => startTranslation(doc.id)}
+  documents={[{ id: 'd1', title: 'Plan de lancement — Q3' }, …]}
+  onSelect={(doc) => shareFile(doc.id)}
 />
 ```
 
@@ -19,8 +19,8 @@ Le HTML attendu (les tests le lisent) :
 <input role="combobox" aria-expanded="true" aria-controls="ID_LISTE"
        aria-activedescendant="ID_OPTION_ACTIVE" />
 <ul role="listbox" id="ID_LISTE">
-  <li role="option" id="ID_OPTION" aria-selected="false">Bail commercial — Dupont</li>
-  <li role="option" id="ID_OPTION_ACTIVE" aria-selected="true">Avenant au bail</li>
+  <li role="option" id="ID_OPTION" aria-selected="false">Plan de lancement — Q3</li>
+  <li role="option" id="ID_OPTION_ACTIVE" aria-selected="true">Révision du plan</li>
 </ul>
 ```
 
@@ -102,4 +102,4 @@ Pense à `event.preventDefault()` : sinon ↑ déplace le curseur au début du c
 
 **`aria-expanded={open}` alors que la liste est vide.** Le lecteur d'écran annonce une liste qui n'existe pas. Utilise `open && options.length > 0`.
 
-**Garder `activeIndex` après un nouveau filtre.** L'index pointe alors sur un autre document : Entrée choisit le mauvais contrat.
+**Garder `activeIndex` après un nouveau filtre.** L'index pointe alors sur un autre document : Entrée choisit le mauvais fichier.

@@ -9,7 +9,7 @@ type Call = {
   reject: (error: unknown) => void;
 };
 
-function setup(initial = "Le") {
+function setup(initial = "Hi") {
   const calls: Call[] = [];
   const save = vi.fn(
     (value: string) =>
@@ -44,11 +44,11 @@ describe("useAutosave", () => {
 
   test("fast changes → one save with the latest value", () => {
     const { result, rerender, save } = setup();
-    rerender({ value: "Le b" });
+    rerender({ value: "Hi t" });
     wait(300);
-    rerender({ value: "Le ba" });
+    rerender({ value: "Hi te" });
     wait(300);
-    rerender({ value: "Le bail" });
+    rerender({ value: "Hi team" });
     must(
       result.current === "pending",
       `While the user types, the status is ${JSON.stringify(result.current)}. Expected "pending".`,
@@ -59,14 +59,14 @@ describe("useAutosave", () => {
     );
     wait(800);
     must(
-      save.mock.calls.length === 1 && save.mock.calls[0][0] === "Le bail",
-      `After 800 ms of quiet, save was called with ${JSON.stringify(save.mock.calls.map((call) => call[0]))}. Expected once, with "Le bail".`,
+      save.mock.calls.length === 1 && save.mock.calls[0][0] === "Hi team",
+      `After 800 ms of quiet, save was called with ${JSON.stringify(save.mock.calls.map((call) => call[0]))}. Expected once, with "Hi team".`,
     );
   });
 
   test("saving, then saved", async () => {
     const { result, rerender, calls } = setup();
-    rerender({ value: "Le bail" });
+    rerender({ value: "Hi team" });
     wait(800);
     must(
       result.current === "saving",
@@ -82,7 +82,7 @@ describe("useAutosave", () => {
 
   test("a failed save shows error", async () => {
     const { result, rerender, calls } = setup();
-    rerender({ value: "Le bail" });
+    rerender({ value: "Hi team" });
     wait(800);
     must(calls.length === 1, "save was not called after the delay.");
     await settle(() => calls[0].reject(new Error("500")));
@@ -94,9 +94,9 @@ describe("useAutosave", () => {
 
   test("a late answer from an older save is ignored", async () => {
     const { result, rerender, calls } = setup();
-    rerender({ value: "Le b" });
+    rerender({ value: "Hi t" });
     wait(800);
-    rerender({ value: "Le bail" });
+    rerender({ value: "Hi team" });
     wait(800);
     must(
       calls.length === 2,
@@ -112,13 +112,13 @@ describe("useAutosave", () => {
 
   test("unmount with an unsaved change saves it right away", () => {
     const { rerender, unmount, save } = setup();
-    rerender({ value: "Le bail est signé" });
+    rerender({ value: "Hi team, ship it" });
     wait(200);
     unmount();
     must(
       save.mock.calls.length === 1 &&
-        save.mock.calls[0][0] === "Le bail est signé",
-      `The document closed 200 ms after the last edit. save calls: ${JSON.stringify(save.mock.calls.map((call) => call[0]))}. Expected one call with "Le bail est signé".`,
+        save.mock.calls[0][0] === "Hi team, ship it",
+      `The document closed 200 ms after the last edit. save calls: ${JSON.stringify(save.mock.calls.map((call) => call[0]))}. Expected one call with "Hi team, ship it".`,
     );
   });
 });
