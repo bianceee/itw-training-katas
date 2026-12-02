@@ -1,6 +1,6 @@
-# Kata 03 · useAutosave for the drafting tool
+# Kata 03 · useAutosave for a document editor
 
-**Level 3/5** · ~25 min · Scribe roadmap: multi-document drafting web app
+**Level 3/5** · ~25 min · Context: a document editor
 
 ## Goal
 

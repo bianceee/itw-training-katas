@@ -1,10 +1,10 @@
 # Kata 05 · useChatStream: a streaming chatbot answer
 
-**Level 4/5** · ~30 min · Scribe roadmap: the dedicated chatbot
+**Level 4/5** · ~30 min · Context: an AI chatbot
 
 ## Goal
 
-LLM answers arrive **token by token**. Write the hook behind Scribe's chat panel:
+LLM answers arrive **token by token**. Write the hook behind a chat panel:
 
 ```tsx
 const { messages, status, send, stop } = useChatStream(streamAnswer);

@@ -1,6 +1,6 @@
 # Kata 04 · Translate every chunk: max 3 at a time, with retries
 
-**Level 3/5** · ~30 min · Scribe roadmap: automatic PDF translation
+**Level 3/5** · ~30 min · Context: automatic PDF translation
 
 ## Goal
 

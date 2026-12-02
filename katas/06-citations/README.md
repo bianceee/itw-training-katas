@@ -1,6 +1,6 @@
 # Kata 06 · Answer with citations, rendered safely
 
-**Level 2/5** · ~20 min · Scribe roadmap: chatbot grounded in legal sources
+**Level 2/5** · ~20 min · Context: a chatbot that cites its sources
 
 ## Goal
 

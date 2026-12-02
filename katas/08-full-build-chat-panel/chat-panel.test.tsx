@@ -1,7 +1,7 @@
 import { describe, test, vi } from "vitest";
 import { act, fireEvent, render, screen } from "../_shared/react.js";
 import { must } from "../_shared/must.js";
-import { ScribeChat, type Ask, type Source } from "./starter.js";
+import { ChatPanel, type Ask, type Source } from "./starter.js";
 
 const encoder = new TextEncoder();
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -41,7 +41,7 @@ function setup({ failFirst = false } = {}) {
     });
     return { sources: SOURCES, stream };
   });
-  const view = render(<ScribeChat ask={ask} />);
+  const view = render(<ChatPanel ask={ask} />);
   const box = () =>
     screen.queryByRole("textbox", {
       name: "Question",
@@ -65,7 +65,7 @@ function setup({ failFirst = false } = {}) {
 const button = (name: string) =>
   screen.queryByRole("button", { name }) as HTMLButtonElement | null;
 
-describe("ScribeChat", () => {
+describe("ChatPanel", () => {
   test("empty state and a labelled form; blank is ignored", async () => {
     const chat = setup();
     must(

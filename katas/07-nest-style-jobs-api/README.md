@@ -1,10 +1,10 @@
 # Kata 07 · A NestJS-style translation jobs API
 
-**Level 3/5** · ~30 min · Doctrine stack: NestJS (your gap) · Scribe roadmap: PDF translation
+**Level 3/5** · ~30 min · Stack: NestJS · Context: PDF translation
 
 ## Goal
 
-Doctrine's backend is **NestJS**: controllers handle HTTP, services hold the logic, and dependencies are **injected** through the constructor. No framework here, just the same shape in plain TypeScript.
+Many Node backends use **NestJS**: controllers handle HTTP, services hold the logic, and dependencies are **injected** through the constructor. No framework here, just the same shape in plain TypeScript.
 
 Write `TranslationJobsService` and `TranslationJobsController` for:
 

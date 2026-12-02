@@ -1,10 +1,10 @@
-# Kata 08 · Full build: the Scribe chat panel
+# Kata 08 · Full build: the chat panel
 
 **Level 5/5** · ~60 min · Everything: streaming (05) + citations (06) + effects and cleanup (01) · interview-level
 
 ## Goal
 
-Build `<ScribeChat ask={ask} />`, the chat panel next to the lawyer's document. This is the size of a real live-coding round: talk out loud while you build, commit to small steps.
+Build `<ChatPanel ask={ask} />`, the chat panel next to the lawyer's document. This is the size of a real live-coding round: talk out loud while you build, commit to small steps.
 
 ```ts
 type Ask = (question: string, options: { signal: AbortSignal }) =>
@@ -29,7 +29,7 @@ type Ask = (question: string, options: { signal: AbortSignal }) =>
 ┌──────────────────────────────────────────┐
 │ role="log"                               │
 │  You: Quel est le délai de préavis ?     │
-│  Scribe: Six mois [1], sauf clause [2]▍  │
+│  Assistant: Six mois [1], sauf clause [2]▍  │
 │ ──────────────────────────────────────── │
 │ role="alert": Something went wrong [Retry]│
 │ [Question ______________] [Send] [Stop]  │

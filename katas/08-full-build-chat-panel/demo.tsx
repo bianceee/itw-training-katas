@@ -1,4 +1,4 @@
-import { ScribeChat, type Ask } from './starter';
+import { ChatPanel, type Ask } from './starter';
 
 const SOURCES = [
   { title: 'Code de commerce, art. L145-9', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040975' },
@@ -24,5 +24,5 @@ const ask: Ask = async (question) => {
 };
 
 export function Demo() {
-  return <ScribeChat ask={ask} />;
+  return <ChatPanel ask={ask} />;
 }

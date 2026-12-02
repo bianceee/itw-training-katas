@@ -19,7 +19,7 @@ function AnswerText({ text, sources }: { text: string; sources: Source[] }) {
   );
 }
 
-export function ScribeChat({ ask }: { ask: Ask }) {
+export function ChatPanel({ ask }: { ask: Ask }) {
   const [question, setQuestion] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [status, setStatus] = useState<Status>('idle');
@@ -83,7 +83,7 @@ export function ScribeChat({ ask }: { ask: Ask }) {
         {turns.map((turn, index) => (
           <div key={index}>
             <p><strong>You:</strong> {turn.question}</p>
-            <p><strong>Scribe:</strong> <AnswerText text={turn.answer} sources={turn.sources} /></p>
+            <p><strong>Assistant:</strong> <AnswerText text={turn.answer} sources={turn.sources} /></p>
           </div>
         ))}
       </div>
@@ -93,8 +93,8 @@ export function ScribeChat({ ask }: { ask: Ask }) {
         </p>
       )}
       <form onSubmit={onSubmit}>
-        <label htmlFor="scribe-question">Question</label>{' '}
-        <input id="scribe-question" value={question} onChange={(event) => setQuestion(event.target.value)} />{' '}
+        <label htmlFor="chat-question">Question</label>{' '}
+        <input id="chat-question" value={question} onChange={(event) => setQuestion(event.target.value)} />{' '}
         <button type="submit" disabled={status === 'streaming'}>Send</button>
         {status === 'streaming' && <button type="button" onClick={stop}>Stop</button>}
       </form>

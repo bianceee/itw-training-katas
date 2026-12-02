@@ -1,6 +1,6 @@
-# Doctrine katas
+# Interview training katas
 
-8 timed live-coding katas built from the **Doctrine · Squad Scribe** job description (Experienced/Senior Fullstack Engineer): the drafting tool, the chatbot, automatic PDF translation, and their NestJS backend.
+14 timed live-coding katas to prepare for **senior frontend / fullstack interviews**, at any company: React hooks, async JavaScript, streaming chat, safe rendering, accessibility, and a NestJS-style backend.
 
 Do them **without AI assistants**, like the real round.
 
@@ -25,16 +25,16 @@ Do them **without AI assistants**, like the real round.
 
 ## The katas
 
-| # | Kata | Scribe roadmap / JD | Level | Timer |
+| # | Kata | Topic | Level | Timer |
 |---|---|---|---|---|
 | 01 | `useLocalStorage` done right (the Ecair exercise) | React foundations | 2/5 | 20 min |
 | 02 | Split a document into translation chunks | PDF translation | 2/5 | 20 min |
-| 03 | `useAutosave` for the drafting tool | Drafting web app | 3/5 | 25 min |
+| 03 | `useAutosave` for a document editor | Effects, debounce | 3/5 | 25 min |
 | 04 | Translate chunks: max 3 at a time, with retries | PDF translation | 3/5 | 30 min |
 | 05 | `useChatStream`: a streaming chatbot answer | Chatbot | 4/5 | 30 min |
-| 06 | Answer with citations, rendered safely | Chatbot, legal sources | 2/5 | 20 min |
+| 06 | Answer with citations, rendered safely | Safe rendering | 2/5 | 20 min |
 | 07 | A NestJS-style translation jobs API | NestJS backend | 3/5 | 30 min |
-| 08 | **Full build:** the Scribe chat panel | Everything | 5/5 | 60 min |
+| 08 | **Full build:** a chat panel | Everything | 5/5 | 60 min |
 
 ### Katas en français (senior, ≤ 30 min, JavaScript et React)
 

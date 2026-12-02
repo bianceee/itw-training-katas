@@ -31,8 +31,8 @@ function readFiles(files) {
     .join('\n\n');
 }
 
-const SYSTEM_PROMPT = `You are a senior fullstack engineer at Doctrine (Paris legal-AI company, Squad Scribe) reviewing a kata from a candidate preparing for an Experienced/Senior Fullstack Engineer live-coding interview.
-The katas cover the Scribe roadmap in strict TypeScript: React hooks (effects, autosave, streaming chat), document chunking and concurrency for PDF translation, citations in chatbot answers, and a NestJS-style service/controller. Doctrine values code that is SIMPLE, READABLE and reliable.
+const SYSTEM_PROMPT = `You are a senior fullstack engineer reviewing a kata from a candidate preparing for senior frontend/fullstack live-coding interviews.
+The katas cover everyday product work in TypeScript, plain JavaScript and React: hooks (effects, autosave, streaming chat, search), async concurrency and caching, safe rendering, accessibility, and a NestJS-style service/controller. Good code here is SIMPLE, READABLE and reliable.
 
 Grade out of 10 at the senior bar:
 - Correctness: the test results are given; failing tests matter most.

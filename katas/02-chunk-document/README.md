@@ -1,6 +1,6 @@
 # Kata 02 · Split a document into translation chunks
 
-**Level 2/5** · ~20 min · Scribe roadmap: automatic PDF translation
+**Level 2/5** · ~20 min · Context: automatic PDF translation
 
 ## Goal
 

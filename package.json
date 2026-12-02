@@ -1,9 +1,9 @@
 {
-  "name": "doctrine-katas",
+  "name": "itw-training-katas",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Timed live-coding katas for the Doctrine Squad Scribe interview: React hooks, streaming chat, PDF translation pipeline, NestJS-style services",
+  "description": "Timed live-coding katas for senior frontend/fullstack interviews: React hooks, async JavaScript, streaming chat, accessibility, NestJS-style services",
   "engines": {
     "node": ">=20"
   },
