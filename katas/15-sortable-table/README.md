@@ -10,23 +10,6 @@ Le tableau affiche les produits dans l'ordre reçu. **Complète `<ProductTable p
 <ProductTable products={[{ id: 'p1', name: 'Vélo de ville', price: 129, stock: 3 }, …]} />
 ```
 
-## Schéma
-
-```mermaid
-stateDiagram-v2
-    [*] --> AucunTri
-    AucunTri --> Croissant : clic colonne X
-    Croissant --> Décroissant : clic même colonne
-    Décroissant --> Croissant : clic même colonne
-    Croissant --> Croissant : clic autre colonne Y
-    Décroissant --> Croissant : clic autre colonne Y
-```
-
-```
-état   : sort = null | { key: 'name' | 'price' | 'stock', direction: 'ascending' | 'descending' }
-dérivé : rows = copie de products, triée selon sort   (pas de useState pour rows !)
-```
-
 ## Analogie
 
 Une pile de fiches posée sur le bureau d'une collègue. Tu ne tries **pas sa pile** : tu fais une photocopie, et tu tries la copie. Si elle ajoute une fiche, tu refais la copie.
@@ -72,7 +55,12 @@ Nombres : `a.price - b.price`. Texte : `a.name.localeCompare(b.name, 'fr')`. Pou
 <details>
 <summary>Indice 4 : la valeur de aria-sort</summary>
 
-`aria-sort={sort?.key === column.key ? sort.direction : 'none'}`
+```tsx
+function ariaSort(key: SortKey) {
+  if (sort?.key === key) return sort.direction;
+  return 'none';
+}
+```
 </details>
 
 ## Erreurs fréquentes

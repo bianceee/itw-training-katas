@@ -1,5 +1,15 @@
 # Kata 06 · How the solution works
 
+## Schema
+
+```
+"Abort it [1], in the cleanup [2]. See [1]."
+   split(/(\[\d+\])/)
+→ ["Abort it ", "[1]", ", in the cleanup ", "[2]", ". See ", "[1]", "."]
+→  text        <a>     text              <a>     text       <a>    text
+Sources: 1, 2   (first appearance, deduped)
+```
+
 ## Split, map, let React escape
 
 | Part | Rendered as |

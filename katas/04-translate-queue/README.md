@@ -21,21 +21,6 @@ const french = await translateAll(chunks, translate, {
 - A chunk that still fails → `translateAll` rejects with that error, and **no new chunk starts**
 - `onProgress(done, total)` after each chunk succeeds
 
-## Schema
-
-```
-slots   ┌─ chunk 0 ──────┐┌─ chunk 3 ─────┐
-        ├─ chunk 1 ────────────┐┌─ chunk 4 ──┐
-        └─ chunk 2 ──┐┌✕ retry (wait 200 ms) ┐┌─ chunk 2 ─┐
-time ──────────────────────────────────────────────────►
-```
-
-Not this (batches wait for the slowest call):
-
-```
-        [0 1 2] all done → [3 4 5] all done → ...
-```
-
 ## Real-life analogy
 
 A bakery with 3 ovens. When a tray is done, the next tray goes in **that oven right away**. A burnt tray? Wait a bit, try again, twice at most. Still burnt? Close the shop for the day: no new trays.
@@ -62,14 +47,17 @@ Start `concurrency` "workers". Each one loops: take the next index, translate it
 let next = 0;
 async function worker() {
   while (next < chunks.length) {
-    const index = next++;
+    const index = next;
+    next += 1;
     results[index] = await translateWithRetry(chunks[index]);
   }
 }
-await Promise.all(Array.from({ length: concurrency }, worker));
+const workers = [];
+for (let i = 0; i < concurrency; i++) workers.push(worker());
+await Promise.all(workers);
 ```
 
-JavaScript is single-threaded: `next++` can't race.
+JavaScript is single-threaded: two workers can't take the same index.
 </details>
 
 <details>

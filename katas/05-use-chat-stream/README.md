@@ -23,22 +23,6 @@ const { messages, status, send, stop } = useChatStream(streamAnswer);
 - Unmount aborts the request
 - Blank question, or a `send` while streaming → ignored
 
-## Schema
-
-```mermaid
-sequenceDiagram
-    participant UI
-    participant H as useChatStream
-    participant API as LLM API
-    UI->>H: send("How do I reset my password?")
-    H->>API: streamAnswer(q, { signal })
-    API-->>H: bytes "Le dél"
-    API-->>H: bytes "ai est de 3 mois"
-    Note over H: decoder.decode(bytes, { stream: true }) → append to last message
-    UI->>H: stop()
-    Note over H: controller.abort() + reader.cancel() → status idle, text kept
-```
-
 ## Real-life analogy
 
 A court stenographer reading a live transcript to you through a phone. You write each word down as it comes (append). You can hang up (stop): what you wrote stays. A word cut in half by the line (é split in two bytes) is only written once both halves arrive.

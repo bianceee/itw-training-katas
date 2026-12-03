@@ -1,5 +1,18 @@
 # Kata 10 · Solution expliquée
 
+## Schéma
+
+```
+texte    L e s   R é g l a g e s   d u   c o m p t e
+plié     l e s   r e g l a g e s   d u   c o m p t e   ← même longueur, mêmes index
+masque   . . . . ■ ■ ■ ■ ■ ■ ■ ■ . . . . ■ ■ ■ ■ ■ ■
+segments [Les ][Réglages][ du ][compte]
+```
+
+1. **Plier** texte et requête : minuscules, sans accents, **caractère par caractère** (les index restent alignés).
+2. Pour chaque terme : trouver toutes ses positions, cocher le **masque**.
+3. Regrouper les caractères voisins qui ont la même valeur dans le masque.
+
 ## L'idée en une phrase
 
 Un **masque** de booléens, un par caractère : on coche chaque occurrence de chaque terme, puis on regroupe.

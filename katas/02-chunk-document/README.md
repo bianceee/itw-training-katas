@@ -18,18 +18,6 @@ Rules, from best cut to worst:
 
 No empty chunks. Blank text → `[]`.
 
-## Schema
-
-```mermaid
-flowchart TB
-    T["text"] --> P["split on blank lines → paragraphs"]
-    P --> F{"paragraph ≤ max?"}
-    F -- yes --> K["keep whole"]
-    F -- no --> S["split into sentences (hard-cut the huge ones)"] --> PS["pack sentences with ' '"]
-    K --> PK["pack everything with '\n\n'"]
-    PS --> PK
-```
-
 ## Real-life analogy
 
 Packing books into boxes. Put whole books in a box while they fit. A book too big for any box? Split it by chapters. A chapter still too big? Cut it with scissors, last resort.

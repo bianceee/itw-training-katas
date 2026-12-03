@@ -7,11 +7,20 @@ type Status = 'idle' | 'streaming' | 'error';
 
 const isSafeUrl = (url: string) => /^https?:\/\//i.test(url);
 
+/** "[2]" → 2. Anything else → null. */
+function citationNumber(part: string): number | null {
+  const match = part.match(/^\[(\d+)\]$/);
+  if (!match) return null;
+  return Number(match[1]);
+}
+
 function AnswerText({ text, sources }: { text: string; sources: Source[] }) {
   return (
     <>
       {text.split(/(\[\d+\])/).map((part, index) => {
-        const source = sources[Number(part.match(/^\[(\d+)\]$/)?.[1]) - 1];
+        const number = citationNumber(part);
+        if (number === null) return part;
+        const source = sources[number - 1];
         if (!source || !isSafeUrl(source.url)) return part;
         return <a key={index} href={source.url} title={source.title}>{part}</a>;
       })}
@@ -25,10 +34,17 @@ export function ChatPanel({ ask }: { ask: Ask }) {
   const [status, setStatus] = useState<Status>('idle');
   const controller = useRef<AbortController | null>(null);
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    // The component goes away mid-answer: stop the stream.
+    return () => controller.current?.abort();
+  }, []);
 
-  const updateLast = (change: (turn: Turn) => Partial<Turn>) =>
-    setTurns((prev) => [...prev.slice(0, -1), { ...prev[prev.length - 1], ...change(prev[prev.length - 1]) }]);
+  function updateLast(change: (turn: Turn) => Partial<Turn>) {
+    setTurns((prev) => {
+      const last = prev[prev.length - 1];
+      return [...prev.slice(0, -1), { ...last, ...change(last) }];
+    });
+  }
 
   async function send(text: string) {
     if (!text.trim() || controller.current) return;

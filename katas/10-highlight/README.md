@@ -18,19 +18,6 @@ highlight('Les Réglages du compte', 'compte reglages');
 
 Pas de HTML ici : le composant qui affiche les `<mark>` viendra après. Une fonction pure, facile à tester.
 
-## Schéma
-
-```
-texte    L e s   R é g l a g e s   d u   c o m p t e
-plié     l e s   r e g l a g e s   d u   c o m p t e   ← même longueur, mêmes index
-masque   . . . . ■ ■ ■ ■ ■ ■ ■ ■ . . . . ■ ■ ■ ■ ■ ■
-segments [Les ][Réglages][ du ][compte]
-```
-
-1. **Plier** texte et requête : minuscules, sans accents, **caractère par caractère** (les index restent alignés).
-2. Pour chaque terme : trouver toutes ses positions, cocher le **masque**.
-3. Regrouper les caractères voisins qui ont la même valeur dans le masque.
-
 ## Analogie
 
 Tu poses un calque sur la page. Avec un feutre, tu colories chaque mot trouvé. Deux coups de feutre qui se touchent font une seule tache. À la fin, tu lis la page originale à travers le calque.
@@ -52,7 +39,10 @@ Dans `starter.js` :
 <summary>Indice 1 : plier un caractère</summary>
 
 ```js
-const fold = (char) => char.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function foldChar(char) {
+  const withoutAccent = char.normalize('NFD').replace(/\p{M}/gu, '');
+  return withoutAccent.toLowerCase();
+}
 ```
 
 `'é'.normalize('NFD')` donne `'e'` + un accent séparé. `\p{M}` enlève l'accent.

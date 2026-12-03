@@ -1,5 +1,21 @@
 # Kata 11 · Solution expliquée
 
+## Schéma
+
+```
+states : [ ''  , 'Bo' , 'Bonjour' ]
+                          ▲ index
+
+undo  → index - 1         redo → index + 1
+push après un undo → on coupe tout ce qui est après index, puis on ajoute
+
+Regroupement (groupMs = 1000) :
+t=0     push('B')     → nouvelle étape
+t=200   push('Bo')    → remplace 'B'   (< 1000 ms depuis le dernier push)
+t=2000  push('Bon')  → nouvelle étape (> 1000 ms)
+undo() puis push()    → TOUJOURS une nouvelle étape
+```
+
 ## L'idée en une phrase
 
 Un tableau d'états et un curseur. `push` coupe le futur, puis ajoute ou remplace (regroupement).
@@ -8,7 +24,8 @@ Un tableau d'états et un curseur. `push` coupe le futur, puis ajoute ou remplac
 push(v)
   ├─ v === current ? → rien
   ├─ couper : states.slice(0, index + 1)
-  ├─ < groupMs depuis le dernier push ? remplacer states[index] : ajouter
+  ├─ moins de groupMs depuis le dernier push → remplacer states[index]
+  │  sinon                                  → ajouter
   ├─ limite : states.slice(-limit)
   └─ index = dernier, lastPushAt = now
 

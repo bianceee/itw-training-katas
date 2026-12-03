@@ -11,7 +11,7 @@ export function DocumentPicker({ documents, onSelect }) {
   const search = text.trim().toLowerCase();
   const options = documents.filter((doc) => doc.title.toLowerCase().includes(search));
   const expanded = open && options.length > 0;
-  const active = expanded ? options[activeIndex] : undefined;
+  const active = options[activeIndex]; // undefined when activeIndex is -1
   const optionId = (doc) => `${listId}-${doc.id}`;
 
   function choose(doc) {
@@ -25,13 +25,20 @@ export function DocumentPicker({ documents, onSelect }) {
     const count = options.length;
     if (count === 0) return;
     setOpen(true);
-    setActiveIndex((index) => (index === -1 ? (step === 1 ? 0 : count - 1) : (index + step + count) % count));
+    setActiveIndex((index) => {
+      if (index === -1 && step === 1) return 0; // ↓ with nothing active: first option
+      if (index === -1) return count - 1; // ↑ with nothing active: last option
+      return (index + step + count) % count; // wraps around at both ends
+    });
   }
 
   function handleKeyDown(event) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault(); // otherwise the cursor jumps inside the field
+      move(1);
+    } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      move(event.key === 'ArrowDown' ? 1 : -1);
+      move(-1);
     } else if (event.key === 'Enter' && active) {
       event.preventDefault();
       choose(active);
@@ -49,7 +56,7 @@ export function DocumentPicker({ documents, onSelect }) {
         aria-autocomplete="list"
         aria-expanded={expanded}
         aria-controls={listId}
-        aria-activedescendant={active ? optionId(active) : undefined}
+        aria-activedescendant={active && optionId(active)}
         value={text}
         onChange={(event) => {
           setText(event.target.value);

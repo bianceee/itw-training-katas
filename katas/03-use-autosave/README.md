@@ -21,22 +21,6 @@ const status = useAutosave(text, (value) => api.saveDraft(id, value), 800);
 
 **No lost edits:** if the component unmounts (user closes the document) with a change not saved yet, save it **right away**.
 
-## Schema
-
-```mermaid
-sequenceDiagram
-    participant U as user
-    participant H as useAutosave
-    participant S as server
-    U->>H: "H", "Hi", "Hi t" (fast)
-    Note over H: each change restarts the 800 ms timer → pending
-    H->>S: save("Hi t") → saving
-    U->>H: "Hi te"
-    H->>S: save("Hi te") (save #2)
-    S-->>H: save #2 OK → saved
-    S-->>H: save #1 fails (late) → ignored
-```
-
 ## Real-life analogy
 
 A secretary who files your notes. She waits until you put the pen down (debounce), then files the latest page. If you leave the room mid-sentence, she files what's on the desk before locking up (flush on unmount).
@@ -79,8 +63,11 @@ Keep the last saved value in a ref, starting with the initial value. In the effe
 A counter in a ref:
 
 ```ts
-const id = ++saveCount.current;
-save(value).then(() => { if (id === saveCount.current) setStatus('saved'); });
+saveCount.current += 1;
+const id = saveCount.current;
+save(value).then(() => {
+  if (id === saveCount.current) setStatus('saved');
+});
 ```
 </details>
 

@@ -21,11 +21,18 @@ export function useAutosave<T>(value: T, save: (value: T) => Promise<void>, dela
     const timer = setTimeout(() => {
       unsaved.current = null;
       lastSaved.current = value;
-      const id = ++saveCount.current;
+      saveCount.current += 1;
+      const id = saveCount.current;
+      // Only the latest save may change the status: an older, slower one must not.
+      const isLatestSave = () => id === saveCount.current;
       setStatus('saving');
       saveRef.current(value).then(
-        () => id === saveCount.current && setStatus('saved'),
-        () => id === saveCount.current && setStatus('error'),
+        () => {
+          if (isLatestSave()) setStatus('saved');
+        },
+        () => {
+          if (isLatestSave()) setStatus('error');
+        },
       );
     }, delay);
     return () => clearTimeout(timer);

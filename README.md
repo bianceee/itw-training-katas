@@ -22,6 +22,7 @@ Do them **without AI assistants**, like the real round.
 | `npm run grade 03` | Score out of 10 (offline; add `OPENAI_API_KEY` to `.env` for a review) |
 | `npm run reveal 03` | Shows the solution, after an "are you sure?" |
 | `npm run progress` | Done / started katas, best times and grades |
+| `npm run job <link>` | Prepare for a specific job offer (see below) |
 
 ## The katas
 
@@ -51,6 +52,20 @@ Do them **without AI assistants**, like the real round.
 Ordre conseillé : 15 → 09 → 10 → 12 → 14 → 11 → 13. Les katas 12 et 14 partent d'un code « qui marche à moitié » : on corrige, comme en revue de code.
 
 Suggested order: 01 → 06 → 02 → 03 → 04 → 05 → 07 → 08. Each one ends with "Interview talking points" in its solution: that's what you say while you code.
+
+## Train for a specific job offer
+
+```bash
+npm run job https://example.com/jobs/frontend-senior
+```
+
+1. Reads the offer (sites that need a login, like LinkedIn: copy the offer text into a file and run `npm run job offer.txt`).
+2. Lists the topics it asks for and the katas that train them, easiest first.
+3. Lists what the offer asks for that no kata covers yet.
+4. Writes `offres/<name>.md` (gitignored): the plan, plus a prompt to paste into Claude to generate katas tailored to that offer.
+5. With `OPENAI_API_KEY` in `.env`: also the live-coding exercises and questions this interview is likely to include.
+
+Schemas are in each kata's `solution/README.md`, not in the statement: try first, then compare.
 
 ## Talking while you code
 

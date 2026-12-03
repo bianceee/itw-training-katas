@@ -1,5 +1,29 @@
 # Kata 09 · Solution expliquée
 
+## Schéma
+
+```
+appel A ──► cache ? ── non ──► fn(...args) ──► promesse P ──► cache[clé] = { P, expiresAt }
+appel B ──► cache ? ── oui ──► renvoie P (même si P n'est pas encore résolue)
+
+P échoue ──► supprimer cache[clé]  (le prochain appel réessaie)
+```
+
+```mermaid
+sequenceDiagram
+    participant A as carte 1
+    participant B as carte 2
+    participant M as memoizeAsync
+    participant S as serveur
+    A->>M: get("sku-42")
+    M->>S: fetchProduct("sku-42")
+    B->>M: get("sku-42") (pendant l'appel)
+    Note over M: même promesse, pas de 2e requête
+    S-->>M: produit
+    M-->>A: produit
+    M-->>B: produit
+```
+
 ## L'idée en une phrase
 
 On met en cache **la promesse** dès l'appel, avec une date d'expiration. Si elle échoue, on l'enlève.

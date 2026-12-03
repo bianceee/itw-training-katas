@@ -1,5 +1,21 @@
 # Kata 05 · How the solution works
 
+## Schema
+
+```mermaid
+sequenceDiagram
+    participant UI
+    participant H as useChatStream
+    participant API as LLM API
+    UI->>H: send("How do I reset my password?")
+    H->>API: streamAnswer(q, { signal })
+    API-->>H: bytes "Le dél"
+    API-->>H: bytes "ai est de 3 mois"
+    Note over H: decoder.decode(bytes, { stream: true }) → append to last message
+    UI->>H: stop()
+    Note over H: controller.abort() + reader.cancel() → status idle, text kept
+```
+
 ## The read loop
 
 ```mermaid

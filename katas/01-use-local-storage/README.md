@@ -18,19 +18,6 @@ setTodos((prev) => [...prev, todo]); // function form works
 - `sync: false` → no listener. Toggling `sync` adds or removes it
 - Unmount → the listener is removed
 
-## Schema
-
-```mermaid
-sequenceDiagram
-    participant A as Tab A
-    participant LS as localStorage
-    participant B as Tab B (useLocalStorage)
-    A->>LS: setItem("todos", '[{"text":"x"}]')
-    LS-->>B: "storage" event { key, newValue: string }
-    Note over B: JSON.parse(newValue) → setState
-    Note over B: unmount / sync off → removeEventListener
-```
-
 ## Real-life analogy
 
 A shared whiteboard in the office. Every time someone writes on it, you get a text message (the `storage` event). The message is a **photo** of the board (a string): you still have to read it (`JSON.parse`). When you leave the company (unmount), you unsubscribe, or you keep getting texts forever.
@@ -67,7 +54,11 @@ useEffect(() => {
 
 ```ts
 if (event.key !== key) return;
-setValue(event.newValue === null ? initialValue : JSON.parse(event.newValue));
+if (event.newValue === null) {
+  setValue(initialValue); // removed in the other tab
+  return;
+}
+setValue(JSON.parse(event.newValue));
 ```
 </details>
 

@@ -1,5 +1,21 @@
 # Kata 03 · How the solution works
 
+## Schema
+
+```mermaid
+sequenceDiagram
+    participant U as user
+    participant H as useAutosave
+    participant S as server
+    U->>H: "H", "Hi", "Hi t" (fast)
+    Note over H: each change restarts the 800 ms timer → pending
+    H->>S: save("Hi t") → saving
+    U->>H: "Hi te"
+    H->>S: save("Hi te") (save #2)
+    S-->>H: save #2 OK → saved
+    S-->>H: save #1 fails (late) → ignored
+```
+
 ## Four refs, one job each
 
 | Ref | Why a ref, not state |

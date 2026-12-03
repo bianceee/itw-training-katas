@@ -14,7 +14,10 @@ export function useChatStream(streamAnswer: StreamAnswer) {
   const [status, setStatus] = useState<ChatStatus>('idle');
   const controller = useRef<AbortController | null>(null);
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    // The component goes away mid-answer: stop the stream.
+    return () => controller.current?.abort();
+  }, []);
 
   async function send(question: string) {
     const text = question.trim();
@@ -25,7 +28,8 @@ export function useChatStream(streamAnswer: StreamAnswer) {
     setStatus('streaming');
 
     try {
-      const reader = (await streamAnswer(text, { signal: current.signal })).getReader();
+      const stream = await streamAnswer(text, { signal: current.signal });
+      const reader = stream.getReader();
       current.signal.addEventListener('abort', () => reader.cancel());
       const decoder = new TextDecoder();
       while (true) {

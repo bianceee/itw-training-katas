@@ -17,27 +17,6 @@ Write `TranslationJobsService` and `TranslationJobsController` for:
 
 And `service.updateProgress(id, progress)`: `0 < progress < 1` → `'running'`, `1` → `'done'`.
 
-## Schema
-
-```mermaid
-flowchart LR
-    R["request"] --> C["Controller<br/>HTTP in/out, error → status"]
-    C --> S["Service<br/>validation, rules"]
-    S --> DB["JobsRepository (injected)"]
-    S --> Q["Queue (injected)"]
-```
-
-NestJS equivalent:
-
-```ts
-@Controller('translations')
-export class TranslationJobsController {
-  constructor(private readonly service: TranslationJobsService) {}
-  @Post() create(@Body() dto: CreateTranslationDto) { return this.service.create(dto); }
-  @Get(':id') findOne(@Param('id') id: string) { return this.service.findOne(id); }
-}
-```
-
 ## Real-life analogy
 
 A restaurant. The waiter (controller) takes the order and brings back the plate or an apology. The cook (service) decides how it's made. The cook doesn't build his own oven: the restaurant gives him one (injection), so you can swap in a test oven.

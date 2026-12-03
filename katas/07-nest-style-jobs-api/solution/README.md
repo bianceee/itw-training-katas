@@ -1,5 +1,26 @@
 # Kata 07 · How the solution works
 
+## Schema
+
+```mermaid
+flowchart LR
+    R["request"] --> C["Controller<br/>HTTP in/out, error → status"]
+    C --> S["Service<br/>validation, rules"]
+    S --> DB["JobsRepository (injected)"]
+    S --> Q["Queue (injected)"]
+```
+
+NestJS equivalent:
+
+```ts
+@Controller('translations')
+export class TranslationJobsController {
+  constructor(private readonly service: TranslationJobsService) {}
+  @Post() create(@Body() dto: CreateTranslationDto) { return this.service.create(dto); }
+  @Get(':id') findOne(@Param('id') id: string) { return this.service.findOne(id); }
+}
+```
+
 ## Who does what
 
 | Layer | Does | Doesn't |

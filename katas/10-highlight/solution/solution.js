@@ -1,7 +1,16 @@
 // Kata 10 · Solution
 
-// Un caractère à la fois : la chaîne pliée garde la même longueur que l'originale.
-const fold = (text) => text.split('').map((char) => char.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()).join('');
+// Enlève l'accent et la majuscule d'UN caractère : "É" → "e".
+function foldChar(char) {
+  const withoutAccent = char.normalize('NFD').replace(/\p{M}/gu, '');
+  return withoutAccent.toLowerCase();
+}
+
+// Caractère par caractère : le texte plié garde la même longueur que l'original,
+// donc un index dans l'un est le même index dans l'autre.
+function fold(text) {
+  return text.split('').map(foldChar).join('');
+}
 
 export function highlight(text, query) {
   if (!text) return [];
@@ -20,8 +29,11 @@ export function highlight(text, query) {
   const segments = [];
   for (let i = 0; i < text.length; i++) {
     const last = segments.at(-1);
-    if (last && last.match === mask[i]) last.text += text[i];
-    else segments.push({ text: text[i], match: mask[i] });
+    if (last && last.match === mask[i]) {
+      last.text += text[i]; // même état que le caractère d'avant : on allonge le segment
+    } else {
+      segments.push({ text: text[i], match: mask[i] });
+    }
   }
   return segments;
 }

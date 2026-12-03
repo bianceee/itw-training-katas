@@ -23,27 +23,6 @@ type Ask = (question: string, options: { signal: AbortSignal }) =>
 | 6 | A failure: an element with `role="alert"` and a **"Retry"** button that re-asks the same question (replacing the failed turn) |
 | 7 | Unmount aborts the request |
 
-## Schema
-
-```
-┌──────────────────────────────────────────┐
-│ role="log"                               │
-│  You: How do I reset my password?        │
-│  Assistant: In Settings [1], then Security [2]▍ │
-│ ──────────────────────────────────────── │
-│ role="alert": Something went wrong [Retry]│
-│ [Question ______________] [Send] [Stop]  │
-└──────────────────────────────────────────┘
-```
-
-```mermaid
-stateDiagram-v2
-    idle --> streaming: send
-    streaming --> idle: stream done / Stop
-    streaming --> error: failure
-    error --> streaming: Retry
-```
-
 ## How to run the round (say this out loud)
 
 1. "I'll restate the spec and list the states: idle, streaming, error."

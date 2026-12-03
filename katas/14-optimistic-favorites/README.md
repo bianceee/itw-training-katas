@@ -13,31 +13,6 @@ toggle('d2');             // ★ immédiat, puis api.setFavorite('d2', true)
 // si le serveur échoue : d2 redevient ☆, error = l'Error reçue
 ```
 
-## Schéma
-
-```
-t=0    toggle(A)  → UI : A ★    api(A, true)  …
-t=10   toggle(B)  → UI : A ★ B ★ api(B, true)  …
-t=300  B OK       → rien à faire
-t=600  A échoue   → UI : A ☆ B ★   ← on remet A seul, B reste
-```
-
-```mermaid
-sequenceDiagram
-    participant U as UI
-    participant H as useFavorites
-    participant S as serveur
-    U->>H: toggle(A)
-    H->>U: A ★ (tout de suite)
-    H->>S: setFavorite(A, true)
-    U->>H: toggle(B)
-    H->>U: B ★
-    H->>S: setFavorite(B, true)
-    S-->>H: B OK
-    S--xH: A échoue
-    H->>U: A ☆ (B reste ★), error
-```
-
 ## Analogie
 
 Tu ranges un dossier dans l'armoire avant que la secrétaire confirme. Si elle dit non, tu ressors **ce dossier-là**. Tu ne remets pas toute l'armoire comme elle était il y a 5 minutes.
@@ -61,7 +36,8 @@ Dans `starter.jsx` :
 function setOne(id, isFavorite) {
   setFavorites((previous) => {
     const next = new Set(previous);
-    isFavorite ? next.add(id) : next.delete(id);
+    if (isFavorite) next.add(id);
+    else next.delete(id);
     return next;
   });
 }

@@ -19,16 +19,6 @@ Nobody can trust an AI answer without its sources. The LLM returns text with mar
 - A source URL that isn't `http://` or `https://` (e.g. `javascript:`) → no link
 - Below the answer: an `<ol aria-label="Sources">` with **only the cited** sources, in order of **first citation**, no duplicates. Nothing cited → no list
 
-## Schema
-
-```
-"Abort it [1], in the cleanup [2]. See [1]."
-   split(/(\[\d+\])/)
-→ ["Abort it ", "[1]", ", in the cleanup ", "[2]", ". See ", "[1]", "."]
-→  text        <a>     text              <a>     text       <a>    text
-Sources: 1, 2   (first appearance, deduped)
-```
-
 ## Real-life analogy
 
 Footnotes in a law book. Every superscript number points to a footnote at the bottom. A number with no footnote is just a number. And you photocopy the page, you don't let the page rewrite your photocopier (no HTML).

@@ -25,22 +25,6 @@ history.canRedo;        // false
 | `push(value)` | nouvel état |
 | `undo()` / `redo()` | se déplacent, **renvoient** `current` ; ne font rien au bout |
 
-## Schéma
-
-```
-states : [ ''  , 'Bo' , 'Bonjour' ]
-                          ▲ index
-
-undo  → index - 1         redo → index + 1
-push après un undo → on coupe tout ce qui est après index, puis on ajoute
-
-Regroupement (groupMs = 1000) :
-t=0     push('B')     → nouvelle étape
-t=200   push('Bo')    → remplace 'B'   (< 1000 ms depuis le dernier push)
-t=2000  push('Bon')  → nouvelle étape (> 1000 ms)
-undo() puis push()    → TOUJOURS une nouvelle étape
-```
-
 ## Analogie
 
 Un carnet de brouillons. Tant que tu écris d'un trait, tu restes sur la même page. Tu fais une pause : nouvelle page. Tu reviens deux pages en arrière et tu écris : les pages suivantes sont arrachées.

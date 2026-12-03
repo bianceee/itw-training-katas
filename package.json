@@ -14,6 +14,7 @@
     "grade": "node scripts/grade.js",
     "reveal": "node scripts/reveal.js",
     "progress": "node scripts/progress.js",
+    "job": "node scripts/job.js",
     "verify": "node scripts/verify.js"
   },
   "devDependencies": {

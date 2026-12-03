@@ -1,5 +1,30 @@
 # Kata 14 · Solution expliquée
 
+## Schéma
+
+```
+t=0    toggle(A)  → UI : A ★    api(A, true)  …
+t=10   toggle(B)  → UI : A ★ B ★ api(B, true)  …
+t=300  B OK       → rien à faire
+t=600  A échoue   → UI : A ☆ B ★   ← on remet A seul, B reste
+```
+
+```mermaid
+sequenceDiagram
+    participant U as UI
+    participant H as useFavorites
+    participant S as serveur
+    U->>H: toggle(A)
+    H->>U: A ★ (tout de suite)
+    H->>S: setFavorite(A, true)
+    U->>H: toggle(B)
+    H->>U: B ★
+    H->>S: setFavorite(B, true)
+    S-->>H: B OK
+    S--xH: A échoue
+    H->>U: A ☆ (B reste ★), error
+```
+
 ## L'idée en une phrase
 
 On écrit d'abord, on appelle ensuite ; en cas d'échec, on remet **un seul id** à sa valeur d'avant **ce** clic.

@@ -1,5 +1,26 @@
 # Kata 08 · How the solution works
 
+## Schema
+
+```
+┌──────────────────────────────────────────┐
+│ role="log"                               │
+│  You: How do I reset my password?        │
+│  Assistant: In Settings [1], then Security [2]▍ │
+│ ──────────────────────────────────────── │
+│ role="alert": Something went wrong [Retry]│
+│ [Question ______________] [Send] [Stop]  │
+└──────────────────────────────────────────┘
+```
+
+```mermaid
+stateDiagram-v2
+    idle --> streaming: send
+    streaming --> idle: stream done / Stop
+    streaming --> error: failure
+    error --> streaming: Retry
+```
+
 ## Shape
 
 | Piece | From |

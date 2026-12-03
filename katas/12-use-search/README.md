@@ -18,32 +18,6 @@ const { status, results, error } = useSearch(query, searchProducts, 300);
 | `'success'` | `results` contient la réponse de la **dernière** requête |
 | `'error'` | la dernière requête a échoué, `error` contient l'`Error` |
 
-## Schéma
-
-```
-frappe   v   ve   velo                  velo electrique
-         │   │    │                     │
-debounce └───┴────┴── 300 ms ──► search("velo", signal1)
-                                        │ cleanup : abort(signal1)
-                                        └── 300 ms ──► search("velo electrique", signal2)
-réponse "velo" (en retard)  ──► ignorée (signal1.aborted)
-réponse "velo electrique"   ──► affichée
-```
-
-```mermaid
-sequenceDiagram
-    participant U as utilisatrice
-    participant H as useSearch
-    participant S as serveur
-    U->>H: "velo"
-    H->>S: search("velo", signal1)
-    U->>H: "velo electrique"
-    H--xS: abort(signal1)
-    H->>S: search("velo electrique", signal2)
-    S-->>H: réponse "velo electrique" → affichée
-    S-->>H: réponse "velo" (tard) → ignorée
-```
-
 ## Analogie
 
 Tu commandes au comptoir, puis tu changes d'avis. Tu annules le premier ticket. Si le premier plat arrive quand même, le serveur le rapporte en cuisine : il ne le pose pas sur ta table.

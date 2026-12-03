@@ -31,7 +31,9 @@ export class TranslationJobsService {
   }
 
   updateProgress(id: string, progress: number): TranslationJob {
-    const job = { ...this.findOne(id), progress, status: progress >= 1 ? 'done' : 'running' } as TranslationJob;
+    let status: TranslationJob['status'] = 'running';
+    if (progress >= 1) status = 'done';
+    const job: TranslationJob = { ...this.findOne(id), progress, status };
     this.repository.save(job);
     return job;
   }
@@ -52,7 +54,8 @@ export class TranslationJobsController {
   post(body: unknown): HttpResponse {
     return toResponse(() => {
       const { job, created } = this.service.create(body);
-      return { status: created ? 201 : 200, body: job };
+      if (created) return { status: 201, body: job };
+      return { status: 200, body: job }; // same idempotency key: the existing job
     });
   }
 

@@ -18,30 +18,6 @@ await getProduct('sku-42'); // cache, fetchProduct n'est pas rappelée
 | `ttl` | `60_000` | durée de vie d'une entrée, en ms, comptée **depuis l'appel** |
 | `key` | `(...args) => JSON.stringify(args)` | calcule la clé de cache à partir des arguments |
 
-## Schéma
-
-```
-appel A ──► cache ? ── non ──► fn(...args) ──► promesse P ──► cache[clé] = { P, expiresAt }
-appel B ──► cache ? ── oui ──► renvoie P (même si P n'est pas encore résolue)
-
-P échoue ──► supprimer cache[clé]  (le prochain appel réessaie)
-```
-
-```mermaid
-sequenceDiagram
-    participant A as carte 1
-    participant B as carte 2
-    participant M as memoizeAsync
-    participant S as serveur
-    A->>M: get("sku-42")
-    M->>S: fetchProduct("sku-42")
-    B->>M: get("sku-42") (pendant l'appel)
-    Note over M: même promesse, pas de 2e requête
-    S-->>M: produit
-    M-->>A: produit
-    M-->>B: produit
-```
-
 ## Analogie
 
 Un bibliothécaire qui note chaque demande. Si quelqu'un demande un livre déjà parti chercher en réserve, il répond « il arrive, je vous préviens aussi ». Si la recherche échoue, il raye la demande : la prochaine personne relancera la recherche.

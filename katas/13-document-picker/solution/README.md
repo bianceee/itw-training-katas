@@ -1,5 +1,23 @@
 # Kata 13 · Solution expliquée
 
+## Schéma
+
+```mermaid
+stateDiagram-v2
+    [*] --> Fermé
+    Fermé --> Ouvert : taper / ↓ / ↑
+    Ouvert --> Ouvert : ↓ ↑ (option active, boucle)
+    Ouvert --> Fermé : Entrée sur une option → onSelect
+    Ouvert --> Fermé : clic sur une option → onSelect
+    Ouvert --> Fermé : Échap
+```
+
+```
+état : text, open, activeIndex (-1 = aucune)
+dérivé (pas de state !) : options = documents filtrés par text
+                          expanded = open && options.length > 0
+```
+
 ## L'idée en une phrase
 
 Trois états (`text`, `open`, `activeIndex`), tout le reste est **dérivé** au rendu ; le focus ne quitte jamais l'input.

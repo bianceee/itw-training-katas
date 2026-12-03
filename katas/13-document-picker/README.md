@@ -24,24 +24,6 @@ Le HTML attendu (les tests le lisent) :
 </ul>
 ```
 
-## Schéma
-
-```mermaid
-stateDiagram-v2
-    [*] --> Fermé
-    Fermé --> Ouvert : taper / ↓ / ↑
-    Ouvert --> Ouvert : ↓ ↑ (option active, boucle)
-    Ouvert --> Fermé : Entrée sur une option → onSelect
-    Ouvert --> Fermé : clic sur une option → onSelect
-    Ouvert --> Fermé : Échap
-```
-
-```
-état : text, open, activeIndex (-1 = aucune)
-dérivé (pas de state !) : options = documents filtrés par text
-                          expanded = open && options.length > 0
-```
-
 ## Analogie
 
 Un ascenseur. Le texte choisit l'immeuble (le filtre). Les flèches déplacent la cabine d'étage en étage ; en haut, on repart en bas. Entrée ouvre les portes. Échap : on descend sans s'arrêter.
@@ -84,7 +66,9 @@ Ne mets pas `options` dans un `useState` : il serait vite désynchronisé.
 <summary>Indice 3 : la boucle des flèches</summary>
 
 ```js
-const next = activeIndex === -1 ? (step === 1 ? 0 : count - 1) : (activeIndex + step + count) % count;
+if (index === -1 && step === 1) return 0;   // ↓ sans option active : la première
+if (index === -1) return count - 1;         // ↑ sans option active : la dernière
+return (index + step + count) % count;      // boucle aux deux bouts
 ```
 
 Pense à `event.preventDefault()` : sinon ↑ déplace le curseur au début du champ.

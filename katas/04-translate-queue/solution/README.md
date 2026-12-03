@@ -1,5 +1,20 @@
 # Kata 04 · How the solution works
 
+## Schema
+
+```
+slots   ┌─ chunk 0 ──────┐┌─ chunk 3 ─────┐
+        ├─ chunk 1 ────────────┐┌─ chunk 4 ──┐
+        └─ chunk 2 ──┐┌✕ retry (wait 200 ms) ┐┌─ chunk 2 ─┐
+time ──────────────────────────────────────────────────►
+```
+
+Not this (batches wait for the slowest call):
+
+```
+        [0 1 2] all done → [3 4 5] all done → ...
+```
+
 ## A worker pool in 15 lines
 
 ```mermaid

@@ -1,13 +1,32 @@
 # Kata 15 · Solution expliquée
 
+## Schéma
+
+```mermaid
+stateDiagram-v2
+    [*] --> AucunTri
+    AucunTri --> Croissant : clic colonne X
+    Croissant --> Décroissant : clic même colonne
+    Décroissant --> Croissant : clic même colonne
+    Croissant --> Croissant : clic autre colonne Y
+    Décroissant --> Croissant : clic autre colonne Y
+```
+
+```
+état   : sort = null | { key: 'name' | 'price' | 'stock', direction: 'ascending' | 'descending' }
+dérivé : rows = copie de products, triée selon sort   (pas de useState pour rows !)
+```
+
 ## L'idée en une phrase
 
 Un seul état (`sort`) ; la liste triée est **dérivée** au rendu, à partir d'une **copie** de la prop.
 
 ```
-clic(X) : sort = (même colonne et croissant) ? X décroissant : X croissant
-rendu   : rows = sort ? [...products].sort(comparer selon X, signe selon direction) : products
-th      : aria-sort = sort.key === X ? sort.direction : 'none'
+clic(X) : si X est déjà trié en croissant → X décroissant
+          sinon                          → X croissant
+rendu   : pas de tri → products tel quel
+          tri       → [...products].sort(comparer selon X), signe inversé si décroissant
+th      : aria-sort = sort.direction si c'est la colonne triée, sinon 'none'
 ```
 
 ## Points à dire en entretien

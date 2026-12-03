@@ -1,5 +1,18 @@
 # Kata 01 · How the solution works
 
+## Schema
+
+```mermaid
+sequenceDiagram
+    participant A as Tab A
+    participant LS as localStorage
+    participant B as Tab B (useLocalStorage)
+    A->>LS: setItem("todos", '[{"text":"x"}]')
+    LS-->>B: "storage" event { key, newValue: string }
+    Note over B: JSON.parse(newValue) → setState
+    Note over B: unmount / sync off → removeEventListener
+```
+
 ## Two effects, two jobs
 
 | Effect | Job | Deps |

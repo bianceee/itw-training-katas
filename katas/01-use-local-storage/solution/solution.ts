@@ -24,7 +24,12 @@ export function useLocalStorage<T>(key: string, initialValue: T, options: { sync
     if (!sync) return;
     const onStorage = (event: StorageEvent) => {
       if (event.key !== key) return;
-      setValue(event.newValue === null ? initialValue : (JSON.parse(event.newValue) as T));
+      if (event.newValue === null) {
+        // The key was removed in the other tab: back to the initial value.
+        setValue(initialValue);
+        return;
+      }
+      setValue(JSON.parse(event.newValue) as T);
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);

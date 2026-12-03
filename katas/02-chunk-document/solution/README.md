@@ -1,5 +1,17 @@
 # Kata 02 · How the solution works
 
+## Schema
+
+```mermaid
+flowchart TB
+    T["text"] --> P["split on blank lines → paragraphs"]
+    P --> F{"paragraph ≤ max?"}
+    F -- yes --> K["keep whole"]
+    F -- no --> S["split into sentences (hard-cut the huge ones)"] --> PS["pack sentences with ' '"]
+    K --> PK["pack everything with '\n\n'"]
+    PS --> PK
+```
+
 ## One helper, used twice
 
 `pack(pieces, separator, max)` is greedy: it fills the current chunk until the next piece doesn't fit.
