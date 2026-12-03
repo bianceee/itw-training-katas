@@ -115,10 +115,15 @@ async function readOffer(source) {
   }
 
   console.log(color.dim(`  Lecture de l'offre : ${source}`));
-  const response = await fetch(source, {
-    headers: { 'user-agent': 'Mozilla/5.0 (compatible; itw-training-katas)', 'accept-language': 'fr,en;q=0.8' },
-    signal: AbortSignal.timeout(15_000),
-  });
+  let response;
+  try {
+    response = await fetch(source, {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; itw-training-katas)', 'accept-language': 'fr,en;q=0.8' },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    throw new Error(unreachableMessage(error));
+  }
   if (!response.ok) {
     throw new Error(`La page a répondu ${response.status}. Copie le texte de l'offre dans un fichier, puis : npm run job offre.txt`);
   }
@@ -135,6 +140,19 @@ async function readOffer(source) {
     };
   }
   return { title: pageTitle(html), company: '', text: htmlToText(html), url: source };
+}
+
+// fetch dit seulement « fetch failed » : on explique la cause en français.
+function unreachableMessage(error) {
+  const fallback = 'Sinon, copie le texte de l\'offre dans un fichier, puis : npm run job offre.txt';
+  if (error.name === 'TimeoutError') {
+    return `La page n'a pas répondu en 15 secondes. Réessaie plus tard.\n  ${fallback}`;
+  }
+  const code = error.cause?.code ?? error.cause?.errors?.[0]?.code;
+  if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') {
+    return `Impossible d'ouvrir cette adresse : ce site n'existe pas, ou tu n'es pas connectée à internet.\n  Vérifie le lien : copie-le depuis la barre d'adresse de ton navigateur.\n  ${fallback}`;
+  }
+  return `Impossible d'ouvrir cette adresse. Vérifie le lien.\n  ${fallback}`;
 }
 
 function findJobPosting(html) {
