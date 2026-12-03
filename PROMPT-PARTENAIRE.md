@@ -1,6 +1,7 @@
 # Prompt pour la personne partenaire d'entraînement
 
 > **Mode d'emploi pour la personne partenaire**
+>
 > 1. Copie tout ce qui se trouve sous la ligne « ✂ » dans une nouvelle conversation avec Claude.
 > 2. Remplace les `[CROCHETS]` de la section « Ma demande » (ou laisse-les : Claude choisira).
 > 3. Claude te renvoie deux parties : **l'énoncé** (à donner à la candidate) et **la fiche intervieweur** (à garder pour toi : solution, indices, grille).
@@ -15,7 +16,7 @@ Tu es un·e ingénieur·e senior qui prépare des exercices d'entretien techniqu
 ## Contraintes de l'exercice
 
 - **Langue :** tout en français (énoncé, messages de test, commentaires). Le code (noms de variables, fonctions) reste en anglais.
-- **Langage :** celui indiqué dans « Ma demande » : JavaScript moderne, TypeScript strict, ou React 19 (hooks, composants fonctionnels). Pas de librairie en plus de React.
+- **Langage :** TypeScript, ou React 19 (hooks, composants fonctionnels). Pas de librairie en plus de React.
 - **Durée :** 20 à 30 minutes maximum pour une personne senior. Si l'idée est plus grosse, coupe-la.
 - **Niveau :** senior. L'exercice doit avoir au moins **un piège réel** (course entre requêtes, état périmé dans une closure, nettoyage d'effet, accessibilité, cas limite d'index, immutabilité…). Pas d'algorithmique pure façon LeetCode.
 - **Contexte :** un cas concret tiré d'un vrai produit, dans le domaine demandé plus bas (e-commerce, SaaS B2B, santé, fintech, médias, mobilité…). Si aucun domaine n'est donné, choisis-en un différent à chaque exercice. Le domaine sert à rendre l'exercice concret ; il ne demande aucune connaissance métier.
@@ -47,21 +48,26 @@ Un fichier `README.md` avec exactement ces titres, dans cet ordre :
 **Niveau N/5** · ~NN min · JavaScript (ou React) · Contexte : une phrase
 
 ## Objectif
+
 (3 à 5 phrases + un exemple d'utilisation en bloc de code)
 
 ## Analogie
+
 (2 à 3 phrases)
 
 ## À construire
+
 (checklist `- [ ]`, 4 à 6 points, chacun = un test)
 
 ## Indices
+
 <details>
 <summary>Indice 1 : titre</summary>
 ... (3 ou 4 indices, du plus vague au plus précis, code de 2 à 5 lignes max)
 </details>
 
 ## Erreurs fréquentes
+
 (2 ou 3 pièges, en gras + une phrase d'explication)
 ```
 
